@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Soham Goyal</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: #05060f; color: #e6f1ff; font-family: system-ui, sans-serif; line-height: 1.6;
+    background-image: linear-gradient(rgba(0,229,255,.07) 1px, transparent 1px),
+                      linear-gradient(90deg, rgba(0,229,255,.07) 1px, transparent 1px);
+    background-size: 40px 40px;
+  }
+  main { max-width: 900px; margin: auto; padding: 0 20px; }
+  header { min-height: 80vh; display: flex; flex-direction: column; justify-content: center; }
+  h1 {
+    font-size: clamp(2.8rem, 10vw, 6rem); line-height: 1.1;
+    background: linear-gradient(90deg, #00e5ff, #b14cff);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  h2 { color: #00e5ff; margin-bottom: 16px; }
+  section { margin-bottom: 64px; }
+  .cards { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); }
+  .card {
+    border: 1px solid rgba(0,229,255,.3); border-radius: 12px; padding: 20px;
+    background: rgba(255,255,255,.04); transition: .25s;
+  }
+  .card:hover { transform: translateY(-5px); box-shadow: 0 0 25px rgba(0,229,255,.35); }
+  a { color: #00e5ff; }
+  footer { padding: 24px 0; opacity: .6; }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <p>Hello, I am</p>
+    <h1>Soham Goyal</h1>
+    <p>Welcome to my corner of the internet.</p>
+  </header>
+
+  <section>
+    <h2>About me</h2>
+    <p>I am building my personal portfolio. More about me is coming soon.</p>
+  </section>
+
+  <section>
+    <h2>Projects</h2>
+    <div class="cards">
+      <div class="card">
+        <h3>This website</h3>
+        <p>My futuristic portfolio, hosted on GitHub Pages.</p>
+      </div>
+      <div class="card">
+        <h3>Next project</h3>
+        <p>Coming soon.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Contact</h2>
+    <p><a href="https://github.com/soham697">GitHub</a></p>
+  </section>
+
+  <footer>&copy; 2026 Soham Goyal</footer>
+</main>
+</body>
+</html>
