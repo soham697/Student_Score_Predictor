@@ -1,7 +1,10 @@
 
 document.addEventListener("DOMContentLoaded", () => {
 
-    // Intro loading screen
+    // =================================
+    // INTRO LOADING SCREEN
+    // =================================
+
     const loader = document.getElementById("loader");
 
     window.addEventListener("load", () => {
@@ -12,7 +15,10 @@ document.addEventListener("DOMContentLoaded", () => {
         }
     });
 
-    // Reveal sections on scroll
+    // =================================
+    // REVEAL SECTIONS ON SCROLL
+    // =================================
+
     const sections = document.querySelectorAll(".section");
 
     const observer = new IntersectionObserver((entries) => {
@@ -22,58 +28,66 @@ document.addEventListener("DOMContentLoaded", () => {
                 observer.unobserve(entry.target);
             }
         });
-    }, { threshold: 0.12 });
+    }, {
+        threshold: 0.12
+    });
 
     sections.forEach(section => {
         section.classList.add("reveal");
         observer.observe(section);
     });
 
-  
-// PREMIUM CUSTOM CURSOR
+    // =================================
+    // PREMIUM CUSTOM CURSOR
+    // =================================
 
-const cursorDot = document.querySelector(".cursor-dot");
-const cursorOutline = document.querySelector(".cursor-outline");
+    const cursorDot = document.querySelector(".cursor-dot");
+    const cursorOutline = document.querySelector(".cursor-outline");
 
-if (
-    window.matchMedia("(pointer: fine)").matches &&
-    cursorDot &&
-    cursorOutline
-) {
-    let mouseX = window.innerWidth / 2;
-    let mouseY = window.innerHeight / 2;
+    if (
+        window.matchMedia("(pointer: fine)").matches &&
+        cursorDot &&
+        cursorOutline
+    ) {
 
-    let outlineX = mouseX;
-    let outlineY = mouseY;
+        let mouseX = window.innerWidth / 2;
+        let mouseY = window.innerHeight / 2;
 
-    window.addEventListener("mousemove", (e) => {
-        mouseX = e.clientX;
-        mouseY = e.clientY;
+        let outlineX = mouseX;
+        let outlineY = mouseY;
 
-        cursorDot.style.left = mouseX + "px";
-        cursorDot.style.top = mouseY + "px";
-    });
+        window.addEventListener("mousemove", (e) => {
+            mouseX = e.clientX;
+            mouseY = e.clientY;
 
-    function animateCursor() {
-        outlineX += (mouseX - outlineX) * 0.18;
-        outlineY += (mouseY - outlineY) * 0.18;
+            cursorDot.style.left = mouseX + "px";
+            cursorDot.style.top = mouseY + "px";
+        });
 
-        cursorOutline.style.left = outlineX + "px";
-        cursorOutline.style.top = outlineY + "px";
+        function animateCursor() {
+            outlineX += (mouseX - outlineX) * 0.18;
+            outlineY += (mouseY - outlineY) * 0.18;
 
-        requestAnimationFrame(animateCursor);
+            cursorOutline.style.left = outlineX + "px";
+            cursorOutline.style.top = outlineY + "px";
+
+            requestAnimationFrame(animateCursor);
+        }
+
+        animateCursor();
+
+        document.querySelectorAll("a, button").forEach((element) => {
+
+            element.addEventListener("mouseenter", () => {
+                cursorOutline.classList.add("hover");
+            });
+
+            element.addEventListener("mouseleave", () => {
+                cursorOutline.classList.remove("hover");
+            });
+
+        });
+
     }
 
-    animateCursor();
-
-    document.querySelectorAll("a, button").forEach((element) => {
-        element.addEventListener("mouseenter", () => {
-            cursorOutline.classList.add("hover");
-        });
-
-        element.addEventListener("mouseleave", () => {
-            cursorOutline.classList.remove("hover");
-        });
-    });
-
-
+});
