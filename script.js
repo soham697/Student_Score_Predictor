@@ -1,5 +1,5 @@
 /* =========================================
-   SG — IMMERSIVE EDITORIAL 6.3
+   SG — IMMERSIVE EDITORIAL 6.4
    Interaction + motion engine
 ========================================= */
 
@@ -14,6 +14,17 @@ document.addEventListener("DOMContentLoaded", () => {
     if (gsapReady && scrollTriggerReady) {
         gsap.registerPlugin(ScrollTrigger);
     }
+
+    /* Toast helper */
+    const toastEl = document.getElementById("toast");
+    let toastTimer = 0;
+    const showToast = (msg) => {
+        if (!toastEl) return;
+        toastEl.textContent = msg;
+        toastEl.classList.add("show");
+        window.clearTimeout(toastTimer);
+        toastTimer = window.setTimeout(() => toastEl.classList.remove("show"), 1800);
+    };
 
     /* 1. SMOOTH SCROLL */
     let lenis = null;
@@ -65,7 +76,22 @@ document.addEventListener("DOMContentLoaded", () => {
     window.addEventListener("load", startHeroAnimation, { once: true });
     window.setTimeout(startHeroAnimation, 2600);
 
-    /* 3. SCROLL REVEALS + PROGRESS */
+    /* 3. SCROLL REVEALS + PROGRESS + HUD */
+    const hudEl = document.getElementById("section-hud");
+    const hudSections = Array.from(document.querySelectorAll("[data-hud]"));
+    const syncHud = () => {
+        if (!hudEl || !hudSections.length) return;
+        const mid = window.innerHeight * 0.42;
+        let current = hudSections[0].dataset.hud;
+        for (const sec of hudSections) {
+            const r = sec.getBoundingClientRect();
+            if (r.top <= mid) current = sec.dataset.hud;
+        }
+        hudEl.textContent = current;
+    };
+    window.addEventListener("scroll", syncHud, { passive: true });
+    syncHud();
+
     if (gsapReady && scrollTriggerReady && !prefersReducedMotion) {
         gsap.utils.toArray("[data-reveal]").forEach((element) => {
             gsap.fromTo(element,
@@ -108,9 +134,10 @@ document.addEventListener("DOMContentLoaded", () => {
         ScrollTrigger.refresh();
     }
 
-    /* 4. CUSTOM CURSOR + SPOTLIGHT */
+    /* 4. CUSTOM CURSOR + CONTEXT LABELS */
     const cursorDot = document.querySelector(".cursor-dot");
     const cursorOutline = document.querySelector(".cursor-outline");
+    const cursorLabel = document.getElementById("cursor-label");
     const cursorGlow = document.querySelector(".cursor-glow");
 
     if (hasFinePointer) {
@@ -143,8 +170,18 @@ document.addEventListener("DOMContentLoaded", () => {
         }, { passive: true });
 
         document.querySelectorAll("a, button, .project-card, .interest-item, .brt-card").forEach((element) => {
-            element.addEventListener("mouseenter", () => cursorOutline?.classList.add("hover"));
-            element.addEventListener("mouseleave", () => cursorOutline?.classList.remove("hover"));
+            const label = element.dataset.cursor || "";
+            element.addEventListener("mouseenter", () => {
+                cursorOutline?.classList.add("hover");
+                if (label && cursorLabel && cursorOutline) {
+                    cursorLabel.textContent = label;
+                    cursorOutline.classList.add("has-label");
+                }
+            });
+            element.addEventListener("mouseleave", () => {
+                cursorOutline?.classList.remove("hover", "has-label");
+                if (cursorLabel) cursorLabel.textContent = "";
+            });
         });
 
         window.addEventListener("pagehide", () => cancelAnimationFrame(cursorFrame), { once: true });
@@ -364,11 +401,17 @@ document.addEventListener("DOMContentLoaded", () => {
         window.setInterval(updateClock, 1000);
     }
 
-    /* 14. BIRATNAGAR MODE SWITCHER, LANDMARK NOTES & LIGHTBOX */
+    /* 14. BIRATNAGAR MODE SWITCHER, SHUTTER FLASH, LANDMARKS & LIGHTBOX */
     const brtGrid = document.getElementById("brt-grid");
+    const shutter = document.getElementById("brt-shutter");
     const setFilterMode = (mode) => {
         document.querySelectorAll(".brt-mode-btn").forEach((b) => b.classList.toggle("active", b.dataset.mode === mode));
         if (brtGrid) brtGrid.setAttribute("data-mode", mode);
+        if (shutter && !prefersReducedMotion) {
+            shutter.classList.add("flash");
+            window.setTimeout(() => shutter.classList.remove("flash"), 140);
+        }
+        showToast(`PHOTO MODE: ${mode.toUpperCase()}`);
     };
     document.querySelectorAll(".brt-mode-btn").forEach((btn) => {
         btn.addEventListener("click", () => setFilterMode(btn.dataset.mode));
@@ -464,9 +507,11 @@ document.addEventListener("DOMContentLoaded", () => {
         if (isDark) {
             document.documentElement.removeAttribute("data-theme");
             localStorage.setItem("sg-theme", "light");
+            showToast("THEME: EDITORIAL LIGHT");
         } else {
             document.documentElement.setAttribute("data-theme", "dark");
             localStorage.setItem("sg-theme", "dark");
+            showToast("THEME: NOIR DARK");
         }
         syncThemeButton();
     };
@@ -488,6 +533,7 @@ document.addEventListener("DOMContentLoaded", () => {
             else target.scrollIntoView({ behavior: "auto" });
             pageWipe.classList.remove("active");
             pageWipe.classList.add("exit");
+            syncHud();
         }, 420);
         window.setTimeout(() => pageWipe.classList.remove("exit"), 950);
     };
@@ -509,6 +555,7 @@ document.addEventListener("DOMContentLoaded", () => {
             await navigator.clipboard.writeText("gsoham164@gmail.com");
             copyBtn.textContent = "COPIED ✓";
             copyBtn.classList.add("copied");
+            showToast("EMAIL COPIED TO CLIPBOARD");
             window.setTimeout(() => {
                 copyBtn.textContent = "COPY ADDRESS";
                 copyBtn.classList.remove("copied");
@@ -524,6 +571,7 @@ document.addEventListener("DOMContentLoaded", () => {
             tag: "01 / PERSONAL UNIVERSE",
             title: "Personal Portfolio",
             summary: "Editorial layout combining GSAP scroll choreography, Lenis smooth scrolling, a Biratnagar street showcase, and persistent dark mode.",
+            notes: "Built around a cream/ink/red print grid with custom cursor labels, shutter-flash photo modes, and zero-framework JavaScript.",
             meta: ["Stack: HTML, CSS, Vanilla JS, GSAP, Lenis", "Location: Biratnagar, Nepal", "Hosting: GitHub Pages + .np domain"],
             url: "https://sohamgoyal.com.np"
         },
@@ -531,6 +579,7 @@ document.addEventListener("DOMContentLoaded", () => {
             tag: "02 / MACHINE LEARNING",
             title: "Student Score Predictor",
             summary: "Exploratory data and modeling project predicting student academic performance from study features.",
+            notes: "Next iteration: add feature-importance charts, train/test split comparisons, and cleaner missing-value handling in the notebook.",
             meta: ["Stack: Python, Notebook, Data Analysis", "Repository: soham697/Student_Score_Predictor", "Status: Active Archive"],
             url: "https://github.com/soham697/Student_Score_Predictor"
         }
@@ -543,6 +592,7 @@ document.addEventListener("DOMContentLoaded", () => {
         document.getElementById("case-tag").textContent = item.tag;
         document.getElementById("case-title").textContent = item.title;
         document.getElementById("case-summary").textContent = item.summary;
+        document.getElementById("case-notes").textContent = item.notes;
         document.getElementById("case-meta").innerHTML = item.meta.map((m) => `<li>${m}</li>`).join("");
         document.getElementById("case-cta").href = item.url;
         drawer.classList.add("open");
