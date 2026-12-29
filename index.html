@@ -14,7 +14,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="./style.css?v=10">
+    <link rel="stylesheet" href="./style.css?v=11">
 </head>
 
 <body>
@@ -35,6 +35,7 @@
     <div class="cursor-outline" aria-hidden="true"></div>
     <div class="noise-overlay" aria-hidden="true"></div>
     <div class="scroll-progress" aria-hidden="true"><span></span></div>
+    <div class="page-wipe" id="page-wipe" aria-hidden="true"><span>SG®</span></div>
 
     <!-- NAVIGATION -->
     <header class="navbar">
@@ -47,9 +48,14 @@
             <a href="#contact">CONTACT</a>
         </nav>
 
-        <a href="#contact" class="nav-cta magnetic">
-            LET'S TALK <span>↗</span>
-        </a>
+        <div class="nav-actions">
+            <button class="theme-toggle magnetic" id="theme-toggle" type="button" aria-label="Toggle dark mode">
+                <span class="theme-icon">◐</span>
+            </button>
+            <a href="#contact" class="nav-cta magnetic">
+                LET'S TALK <span>↗</span>
+            </a>
+        </div>
 
         <button class="menu-toggle" type="button" aria-label="Toggle navigation" aria-controls="primary-navigation" aria-expanded="false">
             <span></span><span></span>
@@ -170,7 +176,6 @@
         </section>
 
         <!-- BIRATNAGAR INTERACTIVE SHOWCASE -->
-       <!-- BIRATNAGAR INTERACTIVE SHOWCASE -->
         <section class="biratnagar section" id="location">
             <div class="section-label" data-reveal>
                 <span>01.5 — LOCATION</span>
@@ -193,7 +198,7 @@
             <div class="brt-grid" data-mode="golden" id="brt-grid">
                 <article class="brt-card" data-reveal data-title="Main Road Dusk · Biratnagar" data-coord="26.4525° N, 87.2718° E">
                     <div class="brt-media">
-                        <img src="./assets/biratnagar-1.jpg?v=2" alt="Golden hour street with rickshaws and brick buildings in Biratnagar">
+                        <img src="./assets/biratnagar-1.jpg?v=3" alt="Golden hour street with rickshaws and brick buildings in Biratnagar">
                         <span class="brt-badge">01 / MAIN ROAD</span>
                         <div class="brt-grain"></div>
                     </div>
@@ -205,7 +210,7 @@
 
                 <article class="brt-card" data-reveal data-title="Evening Pulse · Traffic Chowk" data-coord="26.4551° N, 87.2713° E">
                     <div class="brt-media">
-                        <img src="./assets/biratnagar-4.jpg?v=2" alt="Evening lights and traffic in Biratnagar">
+                        <img src="./assets/biratnagar-4.jpg?v=3" alt="Evening lights and traffic in Biratnagar">
                         <span class="brt-badge">02 / TRAFFIC CHOWK</span>
                         <div class="brt-grain"></div>
                     </div>
@@ -217,7 +222,7 @@
 
                 <article class="brt-card" data-reveal data-title="Monsoon Reflections · Quiet Lanes" data-coord="26.4498° N, 87.2690° E">
                     <div class="brt-media">
-                        <img src="./assets/biratnagar-2.jpg?v=2" alt="Rain-slicked neighborhood lane in Biratnagar">
+                        <img src="./assets/biratnagar-2.jpg?v=3" alt="Rain-slicked neighborhood lane in Biratnagar">
                         <span class="brt-badge">03 / QUIET LANES</span>
                         <div class="brt-grain"></div>
                     </div>
@@ -229,7 +234,7 @@
 
                 <article class="brt-card" data-reveal data-title="Border Town Energy · Koshi Highway" data-coord="26.4612° N, 87.2756° E">
                     <div class="brt-media">
-                        <img src="./assets/biratnagar-3.jpg?v=2" alt="Wide highway scene in Koshi Province, Nepal">
+                        <img src="./assets/biratnagar-3.jpg?v=3" alt="Wide highway scene in Koshi Province, Nepal">
                         <span class="brt-badge">04 / KOSHI HIGHWAY</span>
                         <div class="brt-grain"></div>
                     </div>
@@ -407,6 +412,6 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.14.2/gsap.min.js" defer></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.14.2/ScrollTrigger.min.js" defer></script>
     <script src="https://cdn.jsdelivr.net/npm/lenis@1.3.17/dist/lenis.min.js" defer></script>
-    <script src="./script.js?v=10" defer></script>
+    <script src="./script.js?v=11" defer></script>
 </body>
 </html>
