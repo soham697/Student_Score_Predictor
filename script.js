@@ -1,5 +1,5 @@
 /* =========================================
-   SG — IMMERSIVE EDITORIAL 6.0
+   SG — IMMERSIVE EDITORIAL 6.2
    Interaction + motion engine
 ========================================= */
 
