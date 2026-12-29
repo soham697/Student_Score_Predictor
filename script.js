@@ -588,6 +588,58 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     }
 
+    /* =====================================
+       16. DARK / LIGHT THEME TOGGLE
+    ===================================== */
+    const themeToggle = document.getElementById("theme-toggle");
+    const savedTheme = localStorage.getItem("sg-theme");
+
+    if (savedTheme === "dark") {
+        document.documentElement.setAttribute("data-theme", "dark");
+    }
+
+    themeToggle?.addEventListener("click", () => {
+        const isDark = document.documentElement.getAttribute("data-theme") === "dark";
+        if (isDark) {
+            document.documentElement.removeAttribute("data-theme");
+            localStorage.setItem("sg-theme", "light");
+        } else {
+            document.documentElement.setAttribute("data-theme", "dark");
+            localStorage.setItem("sg-theme", "dark");
+        }
+    });
+
+    /* =====================================
+       17. SECTION WIPE TRANSITION
+    ===================================== */
+    const pageWipe = document.getElementById("page-wipe");
+    document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+        anchor.addEventListener("click", (e) => {
+            const targetId = anchor.getAttribute("href");
+            if (!targetId || targetId === "#") return;
+            const target = document.querySelector(targetId);
+            if (!target || !pageWipe || prefersReducedMotion) return;
+
+            e.preventDefault();
+            pageWipe.classList.remove("exit");
+            pageWipe.classList.add("active");
+
+            window.setTimeout(() => {
+                if (lenis) {
+                    lenis.scrollTo(target, { immediate: true });
+                } else {
+                    target.scrollIntoView({ behavior: "auto" });
+                }
+                pageWipe.classList.remove("active");
+                pageWipe.classList.add("exit");
+            }, 420);
+
+            window.setTimeout(() => {
+                pageWipe.classList.remove("exit");
+            }, 950);
+        });
+    });
+
     /* Keep Lenis available for browser debugging if needed. */
     window.sgLenis = lenis;
 });
