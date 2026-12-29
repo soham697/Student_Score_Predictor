@@ -4,20 +4,39 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Soham | Portfolio</title>
-    <link rel="stylesheet" href="./style.css?v=2">
+    <meta name="theme-color" content="#f3efe7">
+
+    <title>Soham Goyal® — Creative Portfolio</title>
+    <meta name="description" content="The personal portfolio of Soham Goyal — exploring technology, design and creativity.">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="./style.css?v=4">
 </head>
 
 <body>
 
+    <!-- LOADER -->
     <div class="loader" id="loader">
-        <span>SG<span class="red">.</span></span>
-        <div class="loader-line"></div>
-        <p>CREATING SOMETHING DIFFERENT</p>
+        <div class="loader-inner">
+            <span class="loader-logo">SG<span>®</span></span>
+            <div class="loader-line"><span></span></div>
+            <p>CREATING SOMETHING DIFFERENT</p>
+        </div>
     </div>
 
+    <!-- CURSOR -->
+    <div class="cursor-dot"></div>
+    <div class="cursor-outline"></div>
+
+    <!-- PROGRESS -->
+    <div class="scroll-progress"></div>
+
+    <!-- NAVIGATION -->
     <header class="navbar">
-        <a href="#" class="brand">SG<span>®</span></a>
+        <a href="#home" class="brand">SG<span>®</span></a>
 
         <nav class="nav-links">
             <a href="#about">ABOUT</a>
@@ -28,272 +47,238 @@
         <a href="#contact" class="nav-cta">
             LET'S TALK <span>↗</span>
         </a>
+
+        <button class="menu-toggle" aria-label="Toggle navigation">
+            <span></span><span></span>
+        </button>
     </header>
 
     <main>
 
         <!-- HERO -->
-
-        <section class="hero">
+        <section class="hero" id="home">
 
             <div class="hero-topline">
                 <span>INDEPENDENT CREATIVE PORTFOLIO</span>
-                <span>2026 — PRESENT</span>
+                <span>NEPAL — EARTH</span>
             </div>
 
-            <div class="hero-main">
+            <div class="hero-grid">
 
                 <div class="hero-copy">
-                    <p class="eyebrow">
-                        HELLO, I'M SOHAM <span class="red">✳</span>
-                    </p>
+                    <p class="eyebrow"><span></span> HELLO, I'M SOHAM</p>
 
                     <h1>
                         Making<br>
-                        <span class="italic">ideas</span> look<br>
-                        <span class="outline">different.</span>
+                        ideas look<br>
+                        <em>different.</em>
                     </h1>
 
                     <p class="hero-description">
-                        A curious mind exploring the intersection
-                        of technology, design and creativity.
+                        A curious mind exploring the intersection of
+                        technology, design and creativity.
                         Always learning. Always building.
                     </p>
 
-                    <a href="#work" class="discover">
-                        <span class="discover-icon">↘</span>
+                    <a href="#about" class="discover">
+                        <span class="discover-icon">↓</span>
                         DISCOVER MY WORLD
                     </a>
                 </div>
 
-                <div class="hero-side">
-
+                <div class="hero-visual">
                     <div class="portrait-frame">
-                        <img src="assets/portrait.jpg"
-                             alt="Soham Goyal"
-                             onerror="this.style.display='none'">
-
-                        <div class="portrait-label">
-                            <span>THE HUMAN BEHIND THE SCREEN</span>
-                            <span>01 / 01</span>
-                        </div>
-
-                        <div class="portrait-sticker">SG.</div>
+                        <img src="./assets/portrait.jpg" alt="Portrait of Soham Goyal">
                     </div>
 
-                    <div class="side-info">
-                        <div>
-                            <span class="tiny-label">BASED IN</span>
-                            <p>Nepal, Earth.</p>
-                        </div>
-
-                        <div>
-                            <span class="tiny-label">CURRENTLY</span>
-                            <p>Learning & creating.</p>
-                        </div>
+                    <div class="portrait-caption">
+                        <span>SOHAM GOYAL</span>
+                        <span>CREATIVE MIND · 2026</span>
                     </div>
 
+                    <div class="portrait-sticker">SG<br>®</div>
                 </div>
 
+            </div>
+
+            <div class="hero-side-note">
+                <span>01 / 04</span>
+                <span>DESIGNING MY OWN PATH</span>
             </div>
 
             <div class="hero-bottom">
                 <span>SCROLL TO EXPLORE</span>
-                <span class="scroll-line"></span>
-                <span>01 — 04</span>
+                <div class="scroll-line"></div>
+                <span>© 2026 — SG</span>
             </div>
 
         </section>
-
 
         <!-- MARQUEE -->
-
-        <div class="marquee">
+        <section class="marquee">
             <div class="marquee-track">
-                <span>DESIGN</span><i>✳</i>
-                <span>TECHNOLOGY</span><i>✳</i>
-                <span>CREATIVITY</span><i>✳</i>
-                <span>EXPERIMENTATION</span><i>✳</i>
-                <span>DESIGN</span><i>✳</i>
-                <span>TECHNOLOGY</span><i>✳</i>
-                <span>CREATIVITY</span><i>✳</i>
+                <span>DESIGN ✳</span>
+                <span>TECHNOLOGY ✳</span>
+                <span>CREATIVITY ✳</span>
+                <span>EXPERIMENTATION ✳</span>
+                <span>DESIGN ✳</span>
+                <span>TECHNOLOGY ✳</span>
+                <span>CREATIVITY ✳</span>
+                <span>EXPERIMENTATION ✳</span>
             </div>
-        </div>
-
-
-        <!-- ABOUT -->
-
-        <section class="about section" id="about">
-
-            <div class="section-top">
-                <span>01 / A LITTLE ABOUT ME</span>
-                <span>THE PERSON, NOT THE PIXELS.</span>
-            </div>
-
-            <div class="about-layout">
-
-                <h2>
-                    Not here to<br>
-                    follow the <span>usual.</span>
-                </h2>
-
-                <div class="about-text">
-                    <p>
-                        I'm Soham — a student, curious thinker
-                        and aspiring creator who enjoys exploring
-                        how things work and how they can be made
-                        better.
-                    </p>
-
-                    <p>
-                        From experimenting with code to exploring
-                        visual design, I love turning random ideas
-                        into meaningful experiences.
-                    </p>
-
-                    <a href="#contact" class="underlined-link">
-                        LET'S CONNECT ↗
-                    </a>
-                </div>
-
-            </div>
-
-            <div class="about-note">
-                <span>MY PERSONAL PHILOSOPHY</span>
-                <p>"Stay curious. Make things. Keep evolving."</p>
-            </div>
-
         </section>
 
+        <!-- ABOUT -->
+        <section class="about section" id="about">
+            <div class="section-label">
+                <span>01 — ABOUT</span>
+                <span>A LITTLE INTRODUCTION</span>
+            </div>
+
+            <div class="about-content">
+                <p class="about-small">NOT JUST ANOTHER PORTFOLIO.</p>
+
+                <h2>
+                    I believe in<br>
+                    <em>curiosity,</em><br>
+                    experimentation<br>
+                    and making things<br>
+                    <span>matter.</span>
+                </h2>
+
+                <div class="about-bottom">
+                    <p>
+                        I'm Soham — a student, technology enthusiast
+                        and creative explorer. I enjoy learning new
+                        things, building ideas and finding unusual
+                        ways to bring imagination into reality.
+                    </p>
+
+                    <span class="about-mark">SG®</span>
+                </div>
+            </div>
+        </section>
 
         <!-- INTERESTS -->
-
         <section class="interests section">
-
-            <div class="section-top">
-                <span>02 / WHAT I'M INTO</span>
-                <span>CURRENT CURIOSITIES</span>
+            <div class="section-label">
+                <span>02 — INTERESTS</span>
+                <span>THINGS THAT INSPIRE ME</span>
             </div>
 
             <div class="interest-list">
-
                 <div class="interest-item">
                     <span>01</span>
                     <h3>Technology</h3>
-                    <span class="interest-symbol">↗</span>
+                    <span>↗</span>
                 </div>
 
                 <div class="interest-item">
                     <span>02</span>
-                    <h3>Development</h3>
-                    <span class="interest-symbol">↗</span>
+                    <h3>Creative Design</h3>
+                    <span>↗</span>
                 </div>
 
                 <div class="interest-item">
                     <span>03</span>
-                    <h3>Visual Design</h3>
-                    <span class="interest-symbol">↗</span>
+                    <h3>Artificial Intelligence</h3>
+                    <span>↗</span>
                 </div>
 
                 <div class="interest-item">
                     <span>04</span>
-                    <h3>Innovation</h3>
-                    <span class="interest-symbol">↗</span>
+                    <h3>Experimentation</h3>
+                    <span>↗</span>
                 </div>
-
             </div>
-
         </section>
 
-
         <!-- WORK -->
-
         <section class="work section" id="work">
-
-            <div class="section-top">
-                <span>03 / SELECTED PROJECTS</span>
-                <span>IDEAS INTO REALITY.</span>
+            <div class="section-label">
+                <span>03 — SELECTED WORK</span>
+                <span>IDEAS INTO REALITY</span>
             </div>
 
             <div class="work-heading">
-                <h2>Things I've<br><span>created.</span></h2>
-                <p>A few experiments from my creative journey.</p>
+                <h2>Things I've<br><em>put into motion.</em></h2>
+                <span>AN ONGOING COLLECTION ↘</span>
             </div>
 
-            <div class="work-grid">
+            <div class="project-grid">
 
-                <article class="work-card">
-                    <div class="work-visual visual-one">
-                        <span>01</span>
-                        <p>THE DIGITAL SPACE</p>
+                <a href="#" class="project-card project-one">
+                    <div class="project-visual">
+                        <span class="project-number">01</span>
+                        <span class="project-symbol">SG®</span>
+                        <span class="project-arrow">↗</span>
                     </div>
-                    <div class="work-details">
+                    <div class="project-info">
                         <div>
                             <h3>Personal Portfolio</h3>
-                            <p>My own space on the internet.</p>
+                            <p>DESIGN · DEVELOPMENT</p>
                         </div>
-                        <span>WEB DESIGN ↗</span>
+                        <span>2026</span>
                     </div>
-                </article>
+                </a>
 
-                <article class="work-card">
-                    <div class="work-visual visual-two">
-                        <span>02</span>
-                        <p>COMING TO LIFE</p>
+                <a href="#" class="project-card project-two">
+                    <div class="project-visual">
+                        <span class="project-number">02</span>
+                        <span class="project-symbol">01<br>∞</span>
+                        <span class="project-arrow">↗</span>
                     </div>
-                    <div class="work-details">
+                    <div class="project-info">
                         <div>
                             <h3>Next Experiment</h3>
-                            <p>Something interesting is brewing.</p>
+                            <p>COMING INTO EXISTENCE</p>
                         </div>
-                        <span>EXPERIMENT ↗</span>
+                        <span>ONGOING</span>
                     </div>
-                </article>
+                </a>
 
             </div>
-
         </section>
 
-
         <!-- CONTACT -->
-
         <section class="contact section" id="contact">
-
-            <div class="section-top">
-                <span>04 / YOUR TURN</span>
-                <span>END OF PAGE. START OF SOMETHING?</span>
+            <div class="section-label">
+                <span>04 — CONTACT</span>
+                <span>THE NEXT CHAPTER STARTS HERE</span>
             </div>
 
-            <p class="contact-intro">HAVE SOMETHING IN MIND?</p>
+            <p class="contact-eyebrow">HAVE AN IDEA?</p>
 
             <h2>
                 Let's make<br>
-                <span>it happen.</span>
+                something<br>
+                <em>different.</em>
             </h2>
 
-            <a href="mailto:YOUR_EMAIL@example.com" class="contact-link">
+            <a href="mailto:YOUR_EMAIL_HERE" class="contact-link">
                 GET IN TOUCH <span>↗</span>
             </a>
 
-            <div class="socials">
-                <a href="YOUR_INSTAGRAM_URL">INSTAGRAM ↗</a>
-                <a href="YOUR_GITHUB_URL">GITHUB ↗</a>
-                <a href="YOUR_LINKEDIN_URL">LINKEDIN ↗</a>
+            <div class="contact-bottom">
+                <span>OPEN TO INTERESTING IDEAS</span>
+                <span>NEPAL · EARTH</span>
             </div>
-
         </section>
 
     </main>
 
-    <footer>
-        <a href="#" class="footer-brand">SG®</a>
-        <span>© SOHAM GOYAL — 2026</span>
-        <a href="#">BACK TO TOP ↑</a>
+    <!-- FOOTER -->
+    <footer class="footer">
+        <a href="#home" class="footer-logo">SG®</a>
+        <span>DESIGNED WITH CURIOSITY.</span>
+        <span>© 2026 SOHAM GOYAL</span>
     </footer>
 
-<script src="./script.js"></script>
-<div class="cursor-dot"></div>
-<div class="cursor-outline"></div>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.14.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.14.2/ScrollTrigger.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/lenis@1.3.17/dist/lenis.min.js"></script>
+
+    <script src="./script.js?v=4"></script>
 
 </body>
 </html>
