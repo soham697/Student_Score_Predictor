@@ -768,43 +768,68 @@ footer {
     opacity: 1;
     transform: translateY(0);
 }
+
+/* PREMIUM CUSTOM CURSOR */
+
 @media (pointer: fine) {
     body, a, button {
-        cursor: none;
+        cursor: none !important;
+    }
+
+    .cursor-dot,
+    .cursor-outline {
+        position: fixed;
+        top: 0;
+        left: 0;
+        pointer-events: none;
+        border-radius: 50%;
+        z-index: 99999;
+        transform: translate(-50%, -50%);
     }
 
     .cursor-dot {
-        width: 7px;
-        height: 7px;
-        background: var(--red);
-        position: fixed;
-        top: 0;
-        left: 0;
-        border-radius: 50%;
-        pointer-events: none;
-        z-index: 10001;
-        transform: translate(-50%, -50%);
+        width: 5px;
+        height: 5px;
+        background: #C83732;
+        transition: transform .2s ease;
     }
 
     .cursor-outline {
-        width: 35px;
-        height: 35px;
-        border: 1px solid var(--red);
-        position: fixed;
-        top: 0;
-        left: 0;
-        border-radius: 50%;
-        pointer-events: none;
-        z-index: 10000;
-        transform: translate(-50%, -50%);
-        transition: width .25s, height .25s;
+        width: 34px;
+        height: 34px;
+        border: 1px solid rgba(65, 55, 45, .45);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition:
+            width .35s cubic-bezier(.2,.8,.2,1),
+            height .35s cubic-bezier(.2,.8,.2,1),
+            background .35s ease,
+            border-color .35s ease;
     }
 
     .cursor-outline.hover {
-        width: 55px;
-        height: 55px;
-        background: rgba(216, 43, 39, .08);
+        width: 75px;
+        height: 75px;
+        background: rgba(200, 55, 50, .08);
+        border-color: #C83732;
+    }
+
+    .cursor-outline.hover::after {
+        content: "VIEW";
+        font-size: 9px;
+        letter-spacing: 2px;
+        color: #C83732;
+        font-weight: 600;
     }
 }
+
+@media (pointer: coarse) {
+    .cursor-dot,
+    .cursor-outline {
+        display: none !important;
+    }
+}
+
 
 
