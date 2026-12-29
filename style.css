@@ -768,3 +768,45 @@ footer {
     opacity: 1;
     transform: translateY(0);
 }
+/* CUSTOM CURSOR */
+
+@media (pointer: fine) {
+    body,
+    a,
+    button {
+        cursor: none;
+    }
+
+    .cursor-dot {
+        width: 7px;
+        height: 7px;
+        background: var(--red);
+        position: fixed;
+        top: 0;
+        left: 0;
+        border-radius: 50%;
+        pointer-events: none;
+        z-index: 10001;
+        transform: translate(-50%, -50%);
+    }
+
+    .cursor-outline {
+        width: 35px;
+        height: 35px;
+        border: 1px solid var(--red);
+        position: fixed;
+        top: 0;
+        left: 0;
+        border-radius: 50%;
+        pointer-events: none;
+        z-index: 10000;
+        transform: translate(-50%, -50%);
+        transition: width .25s, height .25s;
+    }
+
+    .cursor-outline.hover {
+        width: 55px;
+        height: 55px;
+        background: rgba(216, 43, 39, .08);
+    }
+}
