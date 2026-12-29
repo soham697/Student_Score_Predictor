@@ -1,128 +1,249 @@
-<!doctype html>
-<meta charset="utf-8">
-<title>Soham Goyal</title>
-<meta name="viewport" content="width=device-width,initial-scale=1">
 
-<meta name="claude:search" content="A one-page student portfolio with frosted glass cards over an illustrated mountain landscape, large red serif headings on dotted cream paper, project cards and a scenic footer with a big name. Placeholder details are edited in one list in the code.">
-<meta name="claude:viewport-fit-sides" content="cover">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;1,400&family=Inter:wght@400;600;700;800&display=swap">
-<style>
-/* layout: glass card grid over scenery, cream editorial sections, rounded scenic footer */
-:root{--paper:#f4f4eb;--ink:#141411;--mute:#5d5d55;--red:#e61610;--rule:#d9d9cd;--card:#fbfbf6;--serif:'Playfair Display',Georgia,serif;--sans:Inter,system-ui,sans-serif}
-*{box-sizing:border-box}html{scroll-behavior:smooth}
-body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.7 var(--sans)}
-a{color:inherit;text-decoration:none}a:focus-visible{outline:2px solid var(--red);outline-offset:3px}
-.wrap{max-width:1172px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
-.bg{position:absolute;inset:0;width:100%;height:100%}
-.hero{position:relative;overflow:hidden;color:#fff;background:#14252a}
-.hero::before{content:"";position:absolute;inset:0;z-index:1;background:radial-gradient(transparent 35%,rgba(5,15,18,.6))}
-.hero .wrap{position:relative;z-index:2;padding-block:28px 100px}
-nav{display:flex;justify-content:center;gap:40px;flex-wrap:wrap;margin-bottom:76px}
-nav a{background:#000;border-radius:99px;min-width:118px;text-align:center;padding:8px 18px;font-size:13px;font-weight:700;letter-spacing:.1em}
-nav a.m{background:#fff;color:#000;min-width:150px}
-.grid{display:grid;grid-template-columns:250px 1fr 475px;gap:20px}
-.col{display:flex;flex-direction:column;gap:20px;min-width:0}
-.glass{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);border-radius:24px;padding:24px;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);min-width:0;overflow-wrap:anywhere}
-.caps{font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
-.it{font-family:var(--serif);font-style:italic}
-.tall{height:250px;display:flex;flex-direction:column;justify-content:flex-end}
-.links{flex:1;display:flex;flex-direction:column;gap:6px;font-weight:600}
-.mid{text-align:center;display:flex;flex-direction:column;align-items:center;gap:24px;margin-top:-40px;padding-top:48px}
-h1{font-size:46px;line-height:1;margin:0;text-transform:uppercase;letter-spacing:-.03em;font-weight:800}
-.mid p{margin:auto 0 0;text-align:justify;text-align-last:center}
-.pill{display:inline-block;background:#fff;color:#000;border-radius:99px;padding:9px 30px}
-.photo{height:393px;margin-top:-40px;position:relative;border-radius:24px;overflow:hidden;background:linear-gradient(120deg,#d2a673,#8a6340 55%,#2c2018)}
-.photo>*{position:absolute}
-.photo img{inset:0;width:100%;height:100%;object-fit:cover}
-.photo svg{bottom:0;left:50%;translate:-50%;height:80%}
-.tag{top:16px;right:16px;background:#000;border-radius:99px;padding:3px 15px;z-index:1}
-.who{left:22px;bottom:16px}.role{right:22px;bottom:14px;font-size:18px}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:20px;flex:1}
-.paper{background-image:radial-gradient(var(--rule) 1.5px,transparent 1.5px);background-size:44px 44px;padding-block:8px 100px}
-section{padding-block:56px 0}
-.eyebrow{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid var(--rule);padding-bottom:16px;color:var(--mute);margin-bottom:52px}
-h2{font:400 clamp(56px,10vw,150px)/.95 var(--serif);color:var(--red);text-transform:uppercase;margin:0;transform-origin:left;overflow-wrap:anywhere}
-.about{display:grid;grid-template-columns:1.1fr 1fr 1.25fr;gap:60px;align-items:start}
-.about>*{min-width:0}
-.about h2{font-size:clamp(44px,5.2vw,74px)}
-.chips{display:flex;gap:10px;flex-wrap:wrap;margin-top:44px}
-.chip{background:#000;color:#fff;border-radius:99px;padding:5px 18px;font:400 17px var(--serif)}
-.ticket{background:var(--card);border:1px solid var(--rule)}
-.ticket .photo{height:420px;margin:0;border-radius:0}
-.stub{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:18px 22px;border-top:2px dashed var(--rule);font-weight:600;font-size:14px;line-height:1.4}
-.stub span{display:block;color:var(--mute);margin-bottom:6px}
-.row{display:flex;justify-content:space-between;align-items:center;gap:14px;border-top:1px solid var(--rule);padding:14px 0}
-.row b{font:400 28px var(--serif)}.row small{color:var(--mute);text-align:right}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:36px;margin-top:56px}
-article{background:var(--card);border:1px solid var(--rule);border-radius:16px;min-width:0}
-article>div{padding:30px 34px}
-article .top{border-bottom:2px dashed var(--rule);color:var(--mute)}
-article h3{font:400 52px/1.15 var(--serif);margin:0 0 22px}h3 i{color:var(--red);font-style:normal}
-article p{margin:10px 0 24px}article p.it{font-size:21px;line-height:1.6}
-footer{position:relative;overflow:hidden;margin:0 16px 16px;border-radius:32px;color:#fff;background:#0f211a}
-footer::before{content:"";position:absolute;inset:0;z-index:1;background:rgba(5,16,14,.35)}
-footer .wrap{position:relative;z-index:2;padding-block:80px 24px}
-.foot{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:28px;font-family:var(--serif)}
-.foot a{display:block}
-.big{font-size:clamp(54px,17vw,230px);font-weight:800;letter-spacing:-.06em;line-height:1.25;text-transform:lowercase;overflow-wrap:anywhere}
-.bottom{border-top:1px solid rgba(255,255,255,.2);padding-top:18px}
-@media(max-width:1000px){.grid,.about{grid-template-columns:1fr}.mid{order:-1;margin:0;min-height:440px}.photo{margin:0}}
-@media(max-width:460px){.two{grid-template-columns:1fr}nav{gap:10px}nav a,nav a.m{min-width:0}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-</style>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#f4f1e9">
 
-<header class="hero"><svg class="bg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="s0" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#38505c"/><stop offset="0.45" stop-color="#c9b394"/><stop offset="1" stop-color="#e8b980"/></linearGradient><linearGradient id="m0" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#e8b980" stop-opacity="0"/><stop offset="1" stop-color="#e8b980" stop-opacity=".55"/></linearGradient></defs><rect width="1600" height="900" fill="url(#s0)"/><circle cx="1050" cy="330" r="90" fill="#ffe3b0" opacity=".85"/><path fill="#8a8f8c" d="M0 900 L0 450 L20 442 L40 427 L60 423 L80 428 L100 425 L120 424 L140 421 L160 424 L180 424 L200 423 L220 416 L240 414 L260 408 L280 403 L300 395 L320 383 L340 367 L360 353 L380 339 L400 325 L420 316 L440 313 L460 307 L480 306 L500 312 L520 313 L540 319 L560 324 L580 331 L600 344 L620 352 L640 365 L660 378 L680 381 L700 381 L720 391 L740 392 L760 392 L780 393 L800 392 L820 393 L840 390 L860 400 L880 404 L900 403 L920 418 L940 427 L960 436 L980 449 L1000 460 L1020 475 L1040 480 L1060 491 L1080 491 L1100 498 L1120 497 L1140 489 L1160 484 L1180 479 L1200 467 L1220 454 L1240 440 L1260 430 L1280 424 L1300 411 L1320 412 L1340 401 L1360 404 L1380 397 L1400 403 L1420 400 L1440 398 L1460 397 L1480 397 L1500 392 L1520 385 L1540 377 L1560 371 L1580 366 L1600 352 L1620 336 L1600 900Z"/><rect y="400" width="1600" height="150" fill="url(#m0)"/><path fill="#5d6e70" d="M0 900 L0 500 L20 503 L40 501 L60 503 L80 501 L100 493 L120 488 L140 490 L160 477 L180 468 L200 466 L220 452 L240 446 L260 434 L280 429 L300 419 L320 421 L340 423 L360 422 L380 428 L400 434 L420 437 L440 453 L460 462 L480 469 L500 475 L520 492 L540 495 L560 503 L580 508 L600 509 L620 512 L640 507 L660 511 L680 508 L700 514 L720 515 L740 510 L760 515 L780 521 L800 536 L820 539 L840 549 L860 555 L880 564 L900 570 L920 575 L940 580 L960 581 L980 582 L1000 575 L1020 571 L1040 562 L1060 553 L1080 540 L1100 524 L1120 520 L1140 511 L1160 503 L1180 492 L1200 489 L1220 481 L1240 485 L1260 482 L1280 479 L1300 477 L1320 485 L1340 486 L1360 475 L1380 479 L1400 471 L1420 463 L1440 458 L1460 455 L1480 449 L1500 433 L1520 433 L1540 422 L1560 426 L1580 421 L1600 428 L1620 433 L1600 900Z"/><rect y="500" width="1600" height="150" fill="url(#m0)"/><path fill="#34494d" d="M0 900 L0 595 L20 588 L40 585 L60 576 L80 567 L100 564 L120 562 L140 556 L160 552 L180 545 L200 549 L220 550 L240 554 L260 560 L280 570 L300 587 L320 596 L340 606 L360 616 L380 619 L400 627 L420 636 L440 642 L460 645 L480 647 L500 639 L520 644 L540 644 L560 642 L580 639 L600 644 L620 642 L640 654 L660 659 L680 661 L700 665 L720 677 L740 679 L760 687 L780 690 L800 689 L820 687 L840 686 L860 680 L880 670 L900 663 L920 658 L940 640 L960 629 L980 624 L1000 611 L1020 605 L1040 598 L1060 591 L1080 595 L1100 585 L1120 586 L1140 585 L1160 590 L1180 588 L1200 589 L1220 593 L1240 588 L1260 588 L1280 589 L1300 576 L1320 571 L1340 568 L1360 568 L1380 562 L1400 555 L1420 554 L1440 553 L1460 558 L1480 558 L1500 571 L1520 582 L1540 592 L1560 601 L1580 614 L1600 616 L1620 629 L1600 900Z"/><rect y="620" width="1600" height="150" fill="url(#m0)"/><path fill="#14252a" d="M0 900 L0 721 L20 721 L40 721 L60 723 L80 724 L100 729 L120 725 L140 736 L160 747 L180 751 L200 761 L220 760 L240 769 L260 772 L280 779 L300 782 L320 779 L340 781 L360 782 L380 788 L400 785 L420 778 L440 784 L460 777 L480 782 L500 778 L520 779 L540 790 L560 786 L580 789 L600 800 L620 801 L640 796 L660 803 L680 798 L700 798 L720 789 L740 792 L760 784 L780 780 L800 772 L820 759 L840 752 L860 744 L880 738 L900 733 L920 732 L940 733 L960 726 L980 732 L1000 730 L1020 731 L1040 737 L1060 736 L1080 735 L1100 737 L1120 739 L1140 732 L1160 740 L1180 729 L1200 734 L1220 732 L1240 722 L1260 729 L1280 724 L1300 727 L1320 723 L1340 726 L1360 732 L1380 745 L1400 744 L1420 757 L1440 766 L1460 773 L1480 774 L1500 780 L1520 787 L1540 793 L1560 789 L1580 796 L1600 797 L1620 797 L1600 900Z"/><path fill="#14252a" d="M59 780l6 26h-12z"/><path fill="#14252a" d="M545 782l15 66h-29z"/><path fill="#14252a" d="M544 826l11 48h-21z"/><path fill="#14252a" d="M500 786l7 31h-13z"/><path fill="#14252a" d="M125 691l12 55h-24z"/><path fill="#14252a" d="M1595 793l5 24h-11z"/><path fill="#14252a" d="M1579 799l9 41h-18z"/><path fill="#14252a" d="M380 777l14 62h-27z"/><path fill="#14252a" d="M729 807l5 25h-11z"/><path fill="#14252a" d="M1466 738l10 46h-20z"/><path fill="#14252a" d="M1341 688l13 57h-25z"/><path fill="#14252a" d="M1520 780l13 60h-26z"/><path fill="#14252a" d="M171 762l6 29h-13z"/><path fill="#14252a" d="M1352 715l10 44h-19z"/><path fill="#14252a" d="M1599 806l15 69h-30z"/><path fill="#14252a" d="M726 780l13 57h-25z"/><path fill="#14252a" d="M766 774l9 41h-18z"/><path fill="#14252a" d="M234 729l15 69h-31z"/><path fill="#14252a" d="M1536 800l10 46h-20z"/><path fill="#14252a" d="M542 770l8 35h-15z"/><path fill="#14252a" d="M1251 762l9 39h-17z"/><path fill="#14252a" d="M1258 738l12 55h-24z"/><path fill="#14252a" d="M1062 766l9 39h-17z"/><path fill="#14252a" d="M1127 725l10 45h-20z"/><path fill="#14252a" d="M1232 761l8 36h-16z"/><path fill="#14252a" d="M1513 791l11 50h-22z"/><path fill="#14252a" d="M19 740l7 34h-15z"/><path fill="#14252a" d="M1075 720l13 61h-27z"/><path fill="#14252a" d="M1036 766l9 39h-17z"/><path fill="#14252a" d="M1031 738l14 62h-27z"/><path fill="#14252a" d="M560 800l14 64h-28z"/><path fill="#14252a" d="M1101 757l15 68h-30z"/><path fill="#14252a" d="M829 780l7 30h-13z"/><path fill="#14252a" d="M1339 763l10 45h-20z"/><path fill="#14252a" d="M1106 747l13 57h-25z"/><path fill="#14252a" d="M275 794l11 50h-22z"/><path fill="#14252a" d="M1065 726l11 52h-23z"/><path fill="#14252a" d="M1240 736l12 57h-25z"/><path fill="#14252a" d="M44 699l9 43h-19z"/><path fill="#14252a" d="M1040 709l12 55h-24z"/><path fill="#14252a" d="M1009 697l10 45h-20z"/><path fill="#14252a" d="M362 766l6 28h-13z"/><path fill="#14252a" d="M508 770l7 31h-14z"/><path fill="#14252a" d="M57 727l9 40h-18z"/><path fill="#14252a" d="M979 749l7 33h-15z"/><path fill="#14252a" d="M1445 732l9 41h-18z"/><path fill="#14252a" d="M446 798l6 28h-12z"/><path fill="#14252a" d="M1330 738l5 24h-10z"/><path fill="#14252a" d="M982 700l11 48h-21z"/><path fill="#14252a" d="M543 778l15 68h-30z"/><path fill="#14252a" d="M1310 708l13 61h-27z"/><path fill="#14252a" d="M1028 740l6 29h-13z"/><path fill="#14252a" d="M954 719l15 68h-30z"/><path fill="#14252a" d="M1549 812l9 39h-17z"/><path fill="#14252a" d="M1430 738l6 27h-12z"/><path fill="#14252a" d="M905 762l6 29h-13z"/><path fill="#14252a" d="M1007 771l9 40h-18z"/><path fill="#14252a" d="M691 789l8 36h-16z"/><path fill="#14252a" d="M1556 764l15 68h-30z"/><path fill="#14252a" d="M1462 795l8 34h-15z"/><path fill="#14252a" d="M1570 796l9 42h-18z"/><path fill="#14252a" d="M511 821l10 46h-20z"/><path fill="#14252a" d="M458 803l6 28h-12z"/><path fill="#14252a" d="M995 741l8 36h-16z"/><path fill="#14252a" d="M1251 775l5 23h-10z"/><path fill="#14252a" d="M852 716l15 67h-29z"/><path fill="#14252a" d="M1251 715l8 35h-15z"/><path fill="#14252a" d="M248 822l8 36h-16z"/><path fill="#14252a" d="M973 720l12 53h-23z"/><path fill="#14252a" d="M966 767l6 28h-12z"/><path fill="#14252a" d="M1217 719l10 48h-21z"/><path fill="#14252a" d="M538 764l10 47h-21z"/><path fill="#14252a" d="M743 772l13 58h-25z"/><path fill="#14252a" d="M945 709l8 34h-15z"/><path fill="#14252a" d="M729 808l14 65h-28z"/><path fill="#14252a" d="M873 694l13 59h-26z"/><path fill="#14252a" d="M684 798l12 56h-25z"/><path fill="#14252a" d="M1012 712l14 66h-29z"/><path fill="#14252a" d="M617 777l14 63h-28z"/><path fill="#14252a" d="M314 753l14 62h-27z"/><path fill="#14252a" d="M106 751l12 55h-24z"/><path fill="#14252a" d="M693 770l13 59h-26z"/><path fill="#14252a" d="M1457 740l10 45h-20z"/><path fill="#14252a" d="M879 755l8 38h-17z"/><path fill="#14252a" d="M246 764l13 61h-27z"/><path fill="#14252a" d="M109 695l13 61h-27z"/><path fill="#14252a" d="M1267 768l5 23h-10z"/><path fill="#14252a" d="M1156 751l15 70h-31z"/><path fill="#14252a" d="M1122 689l14 62h-27z"/><path fill="#14252a" d="M351 775l15 68h-30z"/><path fill="#14252a" d="M1140 722l8 36h-16z"/><path fill="#14252a" d="M1469 742l11 51h-23z"/><path fill="#14252a" d="M662 773l11 52h-23z"/><path fill="#14252a" d="M70 700l9 40h-18z"/><path fill="#14252a" d="M115 693l11 50h-22z"/><path fill="#14252a" d="M1188 780l6 28h-13z"/><path fill="#14252a" d="M691 781l11 51h-22z"/><path fill="#14252a" d="M783 825l9 40h-18z"/><path fill="#14252a" d="M89 760l6 29h-13z"/><path fill="#14252a" d="M1010 714l14 66h-29z"/><path fill="#14252a" d="M888 762l8 35h-15z"/><path fill="#14252a" d="M883 709l13 58h-26z"/><path fill="#14252a" d="M827 745l7 33h-15z"/><path fill="#14252a" d="M594 827l7 31h-13z"/><path fill="#14252a" d="M1141 768l6 26h-11z"/><path fill="#14252a" d="M1069 723l6 28h-12z"/><path fill="#14252a" d="M950 696l14 64h-28z"/><path fill="#14252a" d="M769 758l13 60h-27z"/><path fill="#14252a" d="M47 764l5 25h-11z"/><path fill="#14252a" d="M241 801l12 55h-24z"/><path fill="#14252a" d="M357 730l15 69h-30z"/><path fill="#14252a" d="M1064 782l6 29h-13z"/><path fill="#14252a" d="M1000 736l7 33h-15z"/><path fill="#14252a" d="M533 799l9 39h-17z"/><path fill="#14252a" d="M617 757l14 62h-27z"/><path fill="#14252a" d="M1037 762l9 43h-19z"/><path fill="#14252a" d="M1363 732l11 50h-22z"/><path fill="#14252a" d="M917 760l9 41h-18z"/><path fill="#14252a" d="M155 715l7 32h-14z"/><path fill="#14252a" d="M63 759l10 45h-20z"/><path fill="#14252a" d="M1217 697l10 45h-20z"/><path fill="#14252a" d="M1424 773l9 43h-19z"/><path fill="#14252a" d="M745 779l6 29h-13z"/><path fill="#14252a" d="M254 768l9 41h-18z"/><path fill="#14252a" d="M1409 730l8 34h-15z"/><path fill="#14252a" d="M444 769l8 36h-16z"/><path fill="#14252a" d="M376 806l5 24h-10z"/><path fill="#14252a" d="M1479 744l15 67h-29z"/><path fill="#14252a" d="M1100 756l10 45h-20z"/><path fill="#14252a" d="M1513 744l12 54h-24z"/><path fill="#14252a" d="M466 783l13 57h-25z"/><path fill="#14252a" d="M261 774l5 23h-10z"/><path fill="#14252a" d="M369 755l9 41h-18z"/><path fill="#14252a" d="M1558 794l8 37h-16z"/><path fill="#14252a" d="M749 766l13 57h-25z"/><path fill="#14252a" d="M1149 720l7 34h-15z"/><path fill="#14252a" d="M1075 768l12 53h-23z"/><path fill="#14252a" d="M689 864l5 22h-10z"/><path fill="#14252a" d="M97 754l9 42h-18z"/><path fill="#14252a" d="M72 707l15 70h-31z"/><path fill="#14252a" d="M830 769l6 27h-12z"/><path fill="#14252a" d="M114 766l10 46h-20z"/><path fill="#14252a" d="M1497 753l7 34h-15z"/><path fill="#14252a" d="M81 740l5 25h-11z"/><path fill="#14252a" d="M409 790l8 37h-16z"/><path fill="#14252a" d="M82 666l15 69h-30z"/><path fill="#14252a" d="M287 788l9 41h-18z"/><path fill="#14252a" d="M850 730l8 37h-16z"/><path fill="#14252a" d="M173 734l15 66h-29z"/><path fill="#14252a" d="M957 779l7 32h-14z"/><path fill="#14252a" d="M28 728l10 45h-20z"/><path fill="#14252a" d="M914 720l11 52h-23z"/><path fill="#14252a" d="M1161 786l8 37h-16z"/><path fill="#14252a" d="M718 841l7 33h-14z"/><path fill="#14252a" d="M185 759l6 26h-12z"/><path fill="#14252a" d="M1236 771l8 37h-16z"/><path fill="#14252a" d="M208 742l7 34h-15z"/><path fill="#14252a" d="M135 719l11 50h-22z"/><path fill="#14252a" d="M393 745l12 56h-24z"/><path fill="#14252a" d="M77 712l8 36h-16z"/><path fill="#14252a" d="M598 763l9 42h-19z"/><path fill="#14252a" d="M502 799l11 49h-21z"/><path fill="#14252a" d="M1434 760l13 58h-26z"/><path fill="#14252a" d="M920 716l13 61h-27z"/><path fill="#14252a" d="M1049 767l13 57h-25z"/><path fill="#14252a" d="M1122 708l13 61h-27z"/><path fill="#14252a" d="M612 793l6 25h-11z"/><path fill="#14252a" d="M271 747l12 54h-24z"/><path fill="#14252a" d="M457 738l13 59h-26z"/><path fill="#14252a" d="M892 724l5 24h-11z"/><path fill="#14252a" d="M208 735l14 63h-28z"/><path fill="#14252a" d="M1519 805l7 33h-15z"/><path fill="#14252a" d="M686 798l8 38h-17z"/><path fill="#14252a" d="M20 715l14 62h-27z"/><path fill="#14252a" d="M1163 708l10 47h-21z"/><path fill="#14252a" d="M274 795l10 43h-19z"/><path fill="#14252a" d="M1502 825l6 28h-12z"/><path fill="#14252a" d="M507 817l10 44h-19z"/><path fill="#14252a" d="M695 784l13 59h-26z"/><path fill="#14252a" d="M1498 757l15 69h-30z"/><path fill="#14252a" d="M954 688l13 61h-27z"/><path fill="#14252a" d="M671 747l15 69h-30z"/><path fill="#14252a" d="M53 731l10 45h-20z"/><path fill="#14252a" d="M1411 752l7 32h-14z"/><path fill="#14252a" d="M443 759l11 49h-22z"/><path fill="#14252a" d="M571 822l7 34h-15z"/><path fill="#14252a" d="M563 745l15 69h-30z"/><path fill="#14252a" d="M1344 752l11 52h-23z"/><path fill="#14252a" d="M641 754l14 62h-27z"/><path fill="#14252a" d="M784 761l7 30h-13z"/><path fill="#14252a" d="M158 737l14 65h-29z"/><path fill="#14252a" d="M319 818l8 38h-17z"/><path fill="#14252a" d="M1093 762l11 52h-23z"/><path fill="#14252a" d="M1281 740l5 22h-10z"/><path fill="#14252a" d="M819 797l7 31h-14z"/><path fill="#14252a" d="M623 811l5 23h-10z"/><path fill="#14252a" d="M499 777l10 45h-20z"/><path fill="#14252a" d="M1125 711l15 69h-30z"/><path fill="#14252a" d="M1305 755l12 55h-24z"/><path fill="#14252a" d="M1072 727l13 60h-27z"/><path fill="#14252a" d="M580 791l12 55h-24z"/><path fill="#14252a" d="M836 764l6 26h-11z"/><path fill="#14252a" d="M140 713l11 50h-22z"/><path fill="#14252a" d="M1215 763l8 37h-16z"/><path fill="#14252a" d="M1487 748l12 56h-25z"/><path fill="#14252a" d="M115 745l12 54h-24z"/><path fill="#14252a" d="M1531 813l12 55h-24z"/><path fill="#14252a" d="M1341 743l11 51h-23z"/><path fill="#14252a" d="M334 764l14 65h-29z"/><path fill="#14252a" d="M383 827l11 48h-21z"/><path fill="#14252a" d="M629 768l9 41h-18z"/><path fill="#14252a" d="M285 776l14 65h-29z"/><path fill="#14252a" d="M1456 783l9 41h-18z"/><path fill="#14252a" d="M174 763l11 49h-21z"/><path fill="#14252a" d="M1144 706l14 65h-28z"/><path fill="#14252a" d="M340 780l8 35h-15z"/><path fill="#14252a" d="M995 784l7 30h-13z"/><path fill="#14252a" d="M1012 768l7 33h-14z"/><path fill="#14252a" d="M100 722l14 62h-27z"/><path fill="#14252a" d="M1406 770l9 42h-18z"/><path fill="#14252a" d="M681 784l14 65h-29z"/><path fill="#14252a" d="M484 762l11 51h-22z"/><path fill="#14252a" d="M1547 793l5 23h-10z"/><path fill="#14252a" d="M185 755l11 51h-22z"/><path fill="#14252a" d="M294 752l11 51h-22z"/><path fill="#14252a" d="M1034 738l13 57h-25z"/><path fill="#14252a" d="M98 709l14 62h-27z"/><path fill="#14252a" d="M1532 758l14 63h-28z"/><path fill="#14252a" d="M1032 782l7 33h-15z"/><path fill="#14252a" d="M1115 769l10 45h-20z"/><path fill="#14252a" d="M161 742l6 30h-13z"/><path fill="#14252a" d="M149 705l11 52h-23z"/><path fill="#14252a" d="M168 760l13 57h-25z"/><path fill="#14252a" d="M1306 744l12 56h-25z"/><path fill="#14252a" d="M1479 807l11 52h-23z"/><path fill="#14252a" d="M1544 783l6 27h-12z"/><path fill="#14252a" d="M103 714l9 40h-18z"/><path fill="#14252a" d="M734 796l13 58h-25z"/><path fill="#14252a" d="M134 718l11 48h-21z"/><path fill="#14252a" d="M600 766l11 51h-22z"/><path fill="#14252a" d="M599 807l10 46h-20z"/><path fill="#14252a" d="M1540 853l6 25h-11z"/><path fill="#14252a" d="M1216 765l8 36h-16z"/><path fill="#14252a" d="M187 760l9 39h-17z"/><path fill="#14252a" d="M1180 783l9 40h-18z"/><path fill="#14252a" d="M465 770l12 55h-24z"/><path fill="#14252a" d="M1262 748l8 36h-16z"/><path fill="#14252a" d="M539 810l10 47h-21z"/><path fill="#14252a" d="M81 733l7 33h-15z"/><path fill="#14252a" d="M1066 715l8 35h-15z"/><path fill="#14252a" d="M154 714l15 69h-30z"/><path fill="#14252a" d="M866 717l15 67h-29z"/><path fill="#14252a" d="M147 712l13 61h-27z"/><path fill="#14252a" d="M8 752l9 39h-17z"/><path fill="#14252a" d="M26 705l10 44h-19z"/><path fill="#14252a" d="M613 825l5 25h-11z"/><path fill="#14252a" d="M350 826l10 43h-19z"/><path fill="#14252a" d="M755 772l8 35h-16z"/><path fill="#14252a" d="M1528 805l10 46h-20z"/><path fill="#14252a" d="M85 705l13 59h-26z"/><rect y="760" width="1600" height="150" fill="url(#m0)"/></svg><div class="wrap">
-<nav aria-label="Main"><a href="#about">ABOUT</a><a class="m" href="#" data-f="initials"></a><a href="#work">PROJECTS</a></nav>
-<div class="grid">
- <div class="col"><div class="glass tall"><div class="caps" data-f="name"></div><div class="caps" data-f="city" style="opacity:.75"></div><div class="it" style="font-size:22px">student</div></div>
-  <div class="glass links"><div data-links></div><div class="caps" style="margin-top:auto">Socials.</div></div></div>
- <div class="glass mid"><div class="it" style="font-size:19px;opacity:.75" data-f="roles"></div><h1 data-f="name"></h1><p class="caps" data-f="intro"></p><span class="pill caps">📍 <span data-f="city"></span></span></div>
- <div class="col"><div class="photo" data-photo><span class="tag caps">✦ Student</span><span class="who caps" data-f="name"></span><span class="role it">Student</span></div>
-  <div class="two"><div class="glass"><div class="caps">Studying.</div><div class="caps" data-f="course"></div><hr style="opacity:.25;margin:14px 0"><div class="caps">E-mail.</div><div style="font-size:12px" data-f="email"></div></div>
-  <div class="glass" style="text-align:center;align-content:center"><div class="caps" style="margin-bottom:10px">My projects</div><a class="pill caps" href="#work">Explore</a></div></div></div>
-</div></div></header>
+    <title>Soham Goyal — Portfolio</title>
+    <meta name="description" content="The personal portfolio of Soham Goyal.">
 
-<main class="paper">
-<section id="about" class="wrap"><div class="eyebrow caps"><span>About me</span><span data-f="city"></span></div>
-<div class="about">
- <div><h2>Hello,<br>I'm<br><span data-f="first"></span></h2><div class="chips" data-chips></div></div>
- <div class="ticket"><div class="photo" data-photo></div><div class="stub"><div><span class="caps">Name</span><div data-f="name"></div></div><div><span class="caps">From</span><div data-f="city"></div></div><div><span class="caps">Status</span>Student</div></div></div>
- <div><p data-f="about" style="margin-top:0;font-size:18px"></p><div class="caps" style="color:var(--mute);margin:30px 0 12px">The journey so far</div><div data-journey></div></div>
-</div></section>
-<section id="work" class="wrap"><div class="caps" style="color:var(--mute);margin-bottom:24px">Student notes</div><h2>Things<br>I've made<i style="font-style:normal">.</i></h2><div class="cards" data-projects></div></section>
-</main>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
-<footer><svg class="bg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="s1" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#1c3330"/><stop offset="0.5" stop-color="#5d7f73"/><stop offset="1" stop-color="#8fa89a"/></linearGradient><linearGradient id="m1" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#8fa89a" stop-opacity="0"/><stop offset="1" stop-color="#8fa89a" stop-opacity=".55"/></linearGradient></defs><rect width="1600" height="900" fill="url(#s1)"/><circle cx="1050" cy="330" r="90" fill="#ffe3b0" opacity=".85"/><path fill="#506e66" d="M0 900 L0 342 L20 339 L40 336 L60 344 L80 335 L100 339 L120 340 L140 328 L160 326 L180 318 L200 302 L220 293 L240 284 L260 268 L280 258 L300 240 L320 231 L340 223 L360 223 L380 226 L400 226 L420 233 L440 238 L460 252 L480 258 L500 273 L520 289 L540 302 L560 309 L580 315 L600 323 L620 327 L640 331 L660 337 L680 331 L700 338 L720 339 L740 332 L760 338 L780 344 L800 345 L820 358 L840 373 L860 376 L880 393 L900 400 L920 416 L940 429 L960 429 L980 431 L1000 433 L1020 435 L1040 425 L1060 417 L1080 410 L1100 402 L1120 383 L1140 369 L1160 358 L1180 340 L1200 334 L1220 321 L1240 320 L1260 319 L1280 308 L1300 312 L1320 312 L1340 308 L1360 309 L1380 315 L1400 312 L1420 299 L1440 298 L1460 293 L1480 276 L1500 269 L1520 253 L1540 246 L1560 240 L1580 232 L1600 229 L1620 221 L1600 900Z"/><rect y="330" width="1600" height="150" fill="url(#m1)"/><path fill="#36544a" d="M0 900 L0 435 L20 430 L40 425 L60 414 L80 412 L100 403 L120 391 L140 377 L160 372 L180 363 L200 357 L220 362 L240 363 L260 357 L280 371 L300 378 L320 386 L340 397 L360 414 L380 425 L400 439 L420 449 L440 453 L460 467 L480 474 L500 477 L520 475 L540 470 L560 469 L580 470 L600 478 L620 473 L640 476 L660 485 L680 484 L700 493 L720 500 L740 505 L760 518 L780 529 L800 529 L820 534 L840 538 L860 534 L880 536 L900 533 L920 523 L940 511 L960 502 L980 481 L1000 472 L1020 457 L1040 447 L1060 432 L1080 430 L1100 417 L1120 413 L1140 417 L1160 418 L1180 413 L1200 414 L1220 414 L1240 414 L1260 417 L1280 411 L1300 407 L1320 406 L1340 397 L1360 395 L1380 389 L1400 382 L1420 373 L1440 367 L1460 365 L1480 361 L1500 370 L1520 372 L1540 380 L1560 388 L1580 404 L1600 419 L1620 431 L1600 900Z"/><rect y="450" width="1600" height="150" fill="url(#m1)"/><path fill="#213b31" d="M0 900 L0 529 L20 525 L40 524 L60 516 L80 516 L100 518 L120 518 L140 528 L160 537 L180 549 L200 553 L220 567 L240 577 L260 596 L280 605 L300 607 L320 623 L340 627 L360 627 L380 628 L400 624 L420 621 L440 625 L460 619 L480 620 L500 620 L520 620 L540 627 L560 630 L580 639 L600 641 L620 648 L640 651 L660 657 L680 658 L700 657 L720 663 L740 660 L760 652 L780 643 L800 629 L820 617 L840 605 L860 591 L880 586 L900 571 L920 566 L940 554 L960 554 L980 549 L1000 539 L1020 541 L1040 549 L1060 546 L1080 554 L1100 550 L1120 548 L1140 554 L1160 555 L1180 548 L1200 543 L1220 541 L1240 543 L1260 537 L1280 527 L1300 526 L1320 523 L1340 523 L1360 534 L1380 533 L1400 544 L1420 553 L1440 561 L1460 578 L1480 585 L1500 602 L1520 609 L1540 622 L1560 629 L1580 636 L1600 647 L1620 648 L1600 900Z"/><rect y="590" width="1600" height="150" fill="url(#m1)"/><path fill="#0f211a" d="M0 900 L0 686 L20 693 L40 701 L60 703 L80 710 L100 722 L120 729 L140 741 L160 746 L180 750 L200 753 L220 756 L240 751 L260 754 L280 749 L300 755 L320 745 L340 751 L360 742 L380 748 L400 744 L420 746 L440 752 L460 746 L480 749 L500 760 L520 758 L540 755 L560 764 L580 762 L600 751 L620 750 L640 741 L660 737 L680 732 L700 719 L720 716 L740 702 L760 695 L780 695 L800 686 L820 682 L840 682 L860 680 L880 679 L900 677 L920 686 L940 691 L960 694 L980 693 L1000 692 L1020 693 L1040 696 L1060 695 L1080 689 L1100 688 L1120 688 L1140 688 L1160 690 L1180 686 L1200 683 L1220 693 L1240 693 L1260 699 L1280 702 L1300 711 L1320 719 L1340 731 L1360 733 L1380 745 L1400 748 L1420 758 L1440 756 L1460 761 L1480 763 L1500 765 L1520 758 L1540 760 L1560 754 L1580 751 L1600 750 L1620 752 L1600 900Z"/><path fill="#0f211a" d="M770 752l7 30h-13z"/><path fill="#0f211a" d="M1479 768l7 31h-14z"/><path fill="#0f211a" d="M1198 747l5 22h-10z"/><path fill="#0f211a" d="M429 779l8 38h-17z"/><path fill="#0f211a" d="M387 732l5 24h-11z"/><path fill="#0f211a" d="M991 712l15 70h-31z"/><path fill="#0f211a" d="M806 658l8 37h-16z"/><path fill="#0f211a" d="M1260 716l12 53h-23z"/><path fill="#0f211a" d="M367 748l10 45h-20z"/><path fill="#0f211a" d="M1003 654l15 67h-30z"/><path fill="#0f211a" d="M1431 744l8 36h-16z"/><path fill="#0f211a" d="M1397 708l15 67h-30z"/><path fill="#0f211a" d="M824 692l12 56h-25z"/><path fill="#0f211a" d="M343 748l8 34h-15z"/><path fill="#0f211a" d="M1093 725l6 28h-12z"/><path fill="#0f211a" d="M1418 757l7 34h-15z"/><path fill="#0f211a" d="M696 771l11 49h-22z"/><path fill="#0f211a" d="M1000 708l15 68h-30z"/><path fill="#0f211a" d="M1217 675l11 50h-22z"/><path fill="#0f211a" d="M1442 779l11 50h-22z"/><path fill="#0f211a" d="M556 736l13 57h-25z"/><path fill="#0f211a" d="M901 631l12 56h-25z"/><path fill="#0f211a" d="M1446 764l14 65h-29z"/><path fill="#0f211a" d="M1457 748l13 60h-26z"/><path fill="#0f211a" d="M607 728l9 39h-17z"/><path fill="#0f211a" d="M499 779l12 55h-24z"/><path fill="#0f211a" d="M867 711l6 28h-12z"/><path fill="#0f211a" d="M855 706l9 41h-18z"/><path fill="#0f211a" d="M393 752l8 38h-17z"/><path fill="#0f211a" d="M1096 682l6 26h-12z"/><path fill="#0f211a" d="M500 756l13 58h-26z"/><path fill="#0f211a" d="M1055 741l9 40h-17z"/><path fill="#0f211a" d="M48 705l10 43h-19z"/><path fill="#0f211a" d="M287 774l8 38h-17z"/><path fill="#0f211a" d="M381 715l15 67h-30z"/><path fill="#0f211a" d="M12 688l8 35h-16z"/><path fill="#0f211a" d="M322 756l7 33h-14z"/><path fill="#0f211a" d="M1470 755l12 56h-24z"/><path fill="#0f211a" d="M260 746l11 51h-22z"/><path fill="#0f211a" d="M1349 715l10 44h-19z"/><path fill="#0f211a" d="M1368 776l7 33h-14z"/><path fill="#0f211a" d="M861 709l9 41h-18z"/><path fill="#0f211a" d="M1077 689l15 69h-30z"/><path fill="#0f211a" d="M886 704l9 39h-17z"/><path fill="#0f211a" d="M1172 678l10 46h-20z"/><path fill="#0f211a" d="M577 768l6 29h-13z"/><path fill="#0f211a" d="M361 761l7 34h-15z"/><path fill="#0f211a" d="M73 741l8 36h-16z"/><path fill="#0f211a" d="M1498 779l9 41h-18z"/><path fill="#0f211a" d="M1397 789l8 37h-16z"/><path fill="#0f211a" d="M201 751l14 62h-27z"/><path fill="#0f211a" d="M974 725l9 42h-18z"/><path fill="#0f211a" d="M988 681l9 42h-18z"/><path fill="#0f211a" d="M608 749l9 41h-18z"/><path fill="#0f211a" d="M1291 692l7 32h-14z"/><path fill="#0f211a" d="M407 785l10 47h-21z"/><path fill="#0f211a" d="M85 723l14 64h-28z"/><path fill="#0f211a" d="M1314 691l13 57h-25z"/><path fill="#0f211a" d="M489 705l14 64h-28z"/><path fill="#0f211a" d="M1333 680l14 64h-28z"/><path fill="#0f211a" d="M39 704l5 23h-10z"/><path fill="#0f211a" d="M274 719l12 56h-25z"/><path fill="#0f211a" d="M475 739l7 31h-14z"/><path fill="#0f211a" d="M499 777l11 51h-22z"/><path fill="#0f211a" d="M164 763l11 48h-21z"/><path fill="#0f211a" d="M718 717l12 53h-23z"/><path fill="#0f211a" d="M1281 699l12 53h-23z"/><path fill="#0f211a" d="M748 721l9 41h-18z"/><path fill="#0f211a" d="M664 731l12 56h-25z"/><path fill="#0f211a" d="M446 791l10 46h-20z"/><path fill="#0f211a" d="M1369 729l15 68h-30z"/><path fill="#0f211a" d="M1092 690l9 41h-18z"/><path fill="#0f211a" d="M972 702l14 62h-27z"/><path fill="#0f211a" d="M207 739l6 27h-12z"/><path fill="#0f211a" d="M135 719l5 22h-10z"/><path fill="#0f211a" d="M399 710l12 55h-24z"/><path fill="#0f211a" d="M985 712l15 68h-30z"/><path fill="#0f211a" d="M1195 749l5 23h-10z"/><path fill="#0f211a" d="M365 781l10 45h-20z"/><path fill="#0f211a" d="M331 773l9 42h-19z"/><path fill="#0f211a" d="M869 680l7 34h-15z"/><path fill="#0f211a" d="M139 719l15 68h-30z"/><path fill="#0f211a" d="M1579 758l15 67h-29z"/><path fill="#0f211a" d="M580 730l15 66h-29z"/><path fill="#0f211a" d="M960 734l5 23h-10z"/><path fill="#0f211a" d="M366 733l13 57h-25z"/><path fill="#0f211a" d="M1321 751l8 38h-17z"/><path fill="#0f211a" d="M611 760l15 69h-31z"/><path fill="#0f211a" d="M776 667l11 52h-23z"/><path fill="#0f211a" d="M857 687l7 33h-15z"/><path fill="#0f211a" d="M617 781l6 28h-12z"/><path fill="#0f211a" d="M865 708l13 58h-25z"/><path fill="#0f211a" d="M403 760l6 27h-12z"/><path fill="#0f211a" d="M1179 719l7 30h-13z"/><path fill="#0f211a" d="M877 687l11 50h-22z"/><path fill="#0f211a" d="M605 745l9 39h-17z"/><path fill="#0f211a" d="M1596 740l10 46h-20z"/><path fill="#0f211a" d="M736 697l9 41h-18z"/><path fill="#0f211a" d="M328 740l9 40h-17z"/><path fill="#0f211a" d="M560 803l8 36h-16z"/><path fill="#0f211a" d="M532 779l9 41h-18z"/><path fill="#0f211a" d="M825 718l6 26h-11z"/><path fill="#0f211a" d="M1075 678l7 34h-15z"/><path fill="#0f211a" d="M1296 737l12 54h-24z"/><path fill="#0f211a" d="M275 762l8 36h-16z"/><path fill="#0f211a" d="M1346 727l7 31h-14z"/><path fill="#0f211a" d="M1021 703l11 50h-22z"/><path fill="#0f211a" d="M766 738l10 44h-19z"/><path fill="#0f211a" d="M1499 759l10 44h-20z"/><path fill="#0f211a" d="M575 772l13 58h-26z"/><path fill="#0f211a" d="M383 742l13 57h-25z"/><path fill="#0f211a" d="M803 697l11 52h-23z"/><path fill="#0f211a" d="M1143 688l8 37h-16z"/><path fill="#0f211a" d="M39 714l13 60h-26z"/><path fill="#0f211a" d="M624 772l14 65h-29z"/><path fill="#0f211a" d="M242 785l9 42h-19z"/><path fill="#0f211a" d="M503 747l9 42h-18z"/><path fill="#0f211a" d="M83 695l6 28h-12z"/><path fill="#0f211a" d="M492 742l6 28h-12z"/><path fill="#0f211a" d="M1331 713l10 46h-20z"/><path fill="#0f211a" d="M962 750l6 29h-13z"/><path fill="#0f211a" d="M365 755l14 66h-29z"/><path fill="#0f211a" d="M1491 774l9 40h-17z"/><path fill="#0f211a" d="M302 779l13 59h-26z"/><path fill="#0f211a" d="M883 718l8 35h-15z"/><path fill="#0f211a" d="M854 737l6 27h-12z"/><path fill="#0f211a" d="M988 654l14 62h-27z"/><path fill="#0f211a" d="M1343 749l9 43h-19z"/><path fill="#0f211a" d="M34 703l9 39h-17z"/><path fill="#0f211a" d="M640 690l15 66h-29z"/><path fill="#0f211a" d="M835 674l14 62h-27z"/><path fill="#0f211a" d="M1434 763l11 48h-21z"/><path fill="#0f211a" d="M1355 704l14 65h-29z"/><path fill="#0f211a" d="M39 719l10 47h-21z"/><path fill="#0f211a" d="M996 750l7 33h-14z"/><path fill="#0f211a" d="M652 757l13 58h-25z"/><path fill="#0f211a" d="M839 700l12 55h-24z"/><path fill="#0f211a" d="M1391 767l9 39h-17z"/><path fill="#0f211a" d="M459 739l6 28h-12z"/><path fill="#0f211a" d="M68 762l6 29h-13z"/><path fill="#0f211a" d="M965 645l15 68h-30z"/><path fill="#0f211a" d="M852 643l14 62h-27z"/><path fill="#0f211a" d="M1376 788l7 33h-14z"/><path fill="#0f211a" d="M644 768l8 36h-16z"/><path fill="#0f211a" d="M911 685l13 58h-26z"/><path fill="#0f211a" d="M1318 745l8 36h-16z"/><path fill="#0f211a" d="M1209 696l7 30h-13z"/><path fill="#0f211a" d="M33 713l9 39h-17z"/><path fill="#0f211a" d="M150 748l9 42h-18z"/><path fill="#0f211a" d="M520 764l11 48h-21z"/><path fill="#0f211a" d="M848 705l14 65h-29z"/><path fill="#0f211a" d="M478 789l8 37h-16z"/><path fill="#0f211a" d="M1499 738l8 37h-16z"/><path fill="#0f211a" d="M1491 769l12 56h-25z"/><path fill="#0f211a" d="M327 695l15 68h-30z"/><path fill="#0f211a" d="M105 702l9 43h-19z"/><path fill="#0f211a" d="M1311 705l15 70h-31z"/><path fill="#0f211a" d="M1247 671l14 66h-29z"/><path fill="#0f211a" d="M507 704l15 68h-30z"/><path fill="#0f211a" d="M1410 765l10 45h-20z"/><path fill="#0f211a" d="M326 746l6 25h-11z"/><path fill="#0f211a" d="M150 724l14 65h-29z"/><path fill="#0f211a" d="M1492 759l12 54h-24z"/><path fill="#0f211a" d="M749 717l12 56h-25z"/><path fill="#0f211a" d="M1576 777l12 55h-24z"/><path fill="#0f211a" d="M945 669l10 45h-20z"/><path fill="#0f211a" d="M716 708l7 32h-14z"/><path fill="#0f211a" d="M658 712l11 52h-23z"/><path fill="#0f211a" d="M525 792l12 55h-24z"/><path fill="#0f211a" d="M827 685l9 41h-18z"/><path fill="#0f211a" d="M321 766l14 66h-29z"/><path fill="#0f211a" d="M1040 729l6 29h-13z"/><path fill="#0f211a" d="M866 664l8 38h-17z"/><path fill="#0f211a" d="M939 675l7 33h-15z"/><path fill="#0f211a" d="M1169 673l14 65h-28z"/><path fill="#0f211a" d="M255 699l15 67h-29z"/><path fill="#0f211a" d="M974 710l11 49h-21z"/><path fill="#0f211a" d="M238 798l10 46h-20z"/><path fill="#0f211a" d="M1455 741l8 35h-15z"/><path fill="#0f211a" d="M879 645l14 63h-28z"/><path fill="#0f211a" d="M417 729l7 30h-13z"/><path fill="#0f211a" d="M435 768l14 64h-28z"/><path fill="#0f211a" d="M1071 714l5 24h-11z"/><path fill="#0f211a" d="M1330 706l7 32h-14z"/><path fill="#0f211a" d="M696 780l7 31h-14z"/><path fill="#0f211a" d="M100 770l5 22h-10z"/><path fill="#0f211a" d="M1175 673l8 36h-16z"/><path fill="#0f211a" d="M332 723l15 66h-29z"/><path fill="#0f211a" d="M1344 757l6 26h-12z"/><path fill="#0f211a" d="M281 722l13 60h-26z"/><path fill="#0f211a" d="M1465 733l8 38h-17z"/><path fill="#0f211a" d="M1536 753l6 26h-11z"/><path fill="#0f211a" d="M425 792l8 35h-15z"/><path fill="#0f211a" d="M1154 652l12 54h-24z"/><path fill="#0f211a" d="M271 753l13 58h-25z"/><path fill="#0f211a" d="M1406 722l15 69h-30z"/><path fill="#0f211a" d="M650 761l14 66h-29z"/><path fill="#0f211a" d="M1598 733l8 35h-15z"/><path fill="#0f211a" d="M1114 734l8 34h-15z"/><path fill="#0f211a" d="M1229 718l5 22h-10z"/><path fill="#0f211a" d="M136 705l7 33h-15z"/><path fill="#0f211a" d="M1492 763l14 63h-28z"/><path fill="#0f211a" d="M1466 746l12 55h-24z"/><path fill="#0f211a" d="M1047 735l6 26h-12z"/><path fill="#0f211a" d="M1422 736l10 43h-19z"/><path fill="#0f211a" d="M1100 696l14 62h-27z"/><path fill="#0f211a" d="M500 725l13 57h-25z"/><path fill="#0f211a" d="M75 746l8 37h-16z"/><path fill="#0f211a" d="M628 727l12 56h-25z"/><path fill="#0f211a" d="M278 747l6 25h-11z"/><path fill="#0f211a" d="M209 742l15 69h-31z"/><path fill="#0f211a" d="M9 692l9 39h-17z"/><path fill="#0f211a" d="M496 758l6 27h-12z"/><path fill="#0f211a" d="M678 741l5 25h-11z"/><path fill="#0f211a" d="M216 780l12 56h-25z"/><path fill="#0f211a" d="M1573 771l13 57h-25z"/><path fill="#0f211a" d="M363 690l15 69h-30z"/><path fill="#0f211a" d="M1095 727l6 29h-13z"/><path fill="#0f211a" d="M1267 724l6 26h-12z"/><path fill="#0f211a" d="M337 780l11 52h-23z"/><path fill="#0f211a" d="M145 698l13 58h-26z"/><path fill="#0f211a" d="M564 782l6 29h-13z"/><path fill="#0f211a" d="M285 756l9 43h-19z"/><path fill="#0f211a" d="M298 726l10 43h-19z"/><path fill="#0f211a" d="M181 718l10 45h-20z"/><path fill="#0f211a" d="M82 720l13 59h-26z"/><path fill="#0f211a" d="M1129 744l7 30h-13z"/><path fill="#0f211a" d="M675 753l6 25h-11z"/><path fill="#0f211a" d="M1376 675l15 69h-30z"/><path fill="#0f211a" d="M1081 752l5 25h-11z"/><path fill="#0f211a" d="M1430 786l13 59h-26z"/><path fill="#0f211a" d="M928 703l10 45h-20z"/><path fill="#0f211a" d="M1365 740l11 48h-21z"/><path fill="#0f211a" d="M648 751l11 50h-22z"/><path fill="#0f211a" d="M1504 799l8 38h-17z"/><path fill="#0f211a" d="M1152 670l10 45h-20z"/><path fill="#0f211a" d="M842 724l6 25h-11z"/><path fill="#0f211a" d="M235 727l11 52h-23z"/><path fill="#0f211a" d="M273 743l14 64h-28z"/><path fill="#0f211a" d="M684 708l11 51h-22z"/><path fill="#0f211a" d="M658 755l7 31h-13z"/><path fill="#0f211a" d="M1092 656l15 69h-30z"/><path fill="#0f211a" d="M794 693l15 66h-29z"/><path fill="#0f211a" d="M1574 697l15 67h-29z"/><path fill="#0f211a" d="M166 772l13 60h-26z"/><path fill="#0f211a" d="M410 762l11 49h-22z"/><path fill="#0f211a" d="M724 732l10 44h-19z"/><path fill="#0f211a" d="M1052 739l5 22h-10z"/><path fill="#0f211a" d="M1023 695l14 64h-28z"/><path fill="#0f211a" d="M858 705l6 29h-13z"/><path fill="#0f211a" d="M313 812l5 25h-11z"/><path fill="#0f211a" d="M1441 734l9 40h-18z"/><path fill="#0f211a" d="M996 660l10 43h-19z"/><path fill="#0f211a" d="M1277 708l7 30h-13z"/><path fill="#0f211a" d="M95 769l6 27h-12z"/><path fill="#0f211a" d="M1071 720l8 35h-16z"/><path fill="#0f211a" d="M892 712l7 32h-14z"/><path fill="#0f211a" d="M391 800l7 32h-14z"/><path fill="#0f211a" d="M782 681l13 59h-26z"/><path fill="#0f211a" d="M1371 751l11 52h-23z"/><rect y="720" width="1600" height="150" fill="url(#m1)"/></svg><div class="wrap">
- <div class="foot"><div><b data-f="name"></b><div data-f="email"></div></div><div><a href="#about">About</a><a href="#work">Projects</a></div><div data-links></div></div>
- <div class="big" data-f="first"></div><div class="caps bottom">© <span id="yr"></span> <span data-f="name"></span></div></div></footer>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
 
-<script>
-/* ===== EDIT YOUR DETAILS HERE ===== */
-const me = {
-  first:"Soham", name:"Soham Goyal", initials:"S/G", city:"Your city, Nepal",
-  course:"Your course, your college", email:"you@example.com",
-  photo:"",               /* e.g. "me.jpg" (keep the file next to this page) */
-  roles:"student · learner · maker",
-  intro:"I'm a student of [subject] at [college]. I like [two things you enjoy] and I'm learning [a skill].",
-  about:"Write three or four sentences here. What are you studying, what made you curious about it, what are you practising now, and what would you like to do next?",
-  chips:["student","learner","maker"],
-  links:[["Instagram","https://www.instagram.com/"],["LinkedIn","https://www.linkedin.com/"],["GitHub","https://github.com/"]],
-  journey:[["School","Year · what you studied"],["College","Year · your course"],["Next","What you're aiming for"]],
-  projects:[
-    {title:"Project one",type:"College project",spark:"Why did you start it?",built:"What did you use, and what was your part?",hard:"What was difficult, and what did you learn?"},
-    {title:"Project two",type:"Personal project",spark:"What problem or idea got you going?",built:"How did you make it?",hard:"What would you do differently?"}
-  ]
-};
-/* ===== no need to edit below ===== */
-const $=s=>document.querySelectorAll(s);
-function el(t,x,c){const e=document.createElement(t);if(x)e.textContent=x;if(c)e.className=c;return e}
-$("[data-f]").forEach(e=>e.textContent=me[e.dataset.f]);
-$("[data-links]").forEach(b=>me.links.forEach(([t,u])=>{const a=el("a",t+" ↗");a.href=u;a.target="_blank";a.rel="noopener";a.style.display="block";b.append(a)}));
-me.chips.forEach(c=>$("[data-chips]")[0].append(el("span",c,"chip")));
-me.journey.forEach(([a,b])=>{const r=el("div","","row");r.append(el("b",a),el("small",b));$("[data-journey]")[0].append(r)});
-me.projects.forEach((p,i)=>{const a=el("article"),d=el("div"),h=el("h3",p.title);h.append(el("i","."));d.append(h);
- [["the spark",p.spark,"it"],["how I built it",p.built],["the hard part",p.hard]].forEach(([k,v,c])=>d.append(el("span",k,"chip"),el("p",v,c)));
- a.append(el("div","Note 0"+(i+1)+" · "+p.type,"top caps"),d);$("[data-projects]")[0].append(a)});
-$("[data-photo]").forEach(b=>{if(me.photo){const i=el("img");i.src=me.photo;i.alt=me.name;b.prepend(i)}else b.insertAdjacentHTML("afterbegin",'<svg viewBox="0 0 200 220" aria-label="Your photo goes here"><g fill="rgba(20,14,10,.55)"><circle cx="100" cy="80" r="48"/><path d="M14 220c4-62 40-86 86-86s82 24 86 86z"/></g><text x="100" y="190" text-anchor="middle" fill="#fff" font-size="12">YOUR PHOTO</text></svg>')});
-document.getElementById("yr").textContent=new Date().getFullYear();
-</script>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="topbar">
+        <a href="#" class="logo">SG.</a>
+
+        <nav>
+            <a href="#about">ABOUT</a>
+            <a href="#projects">PROJECTS</a>
+            <a href="#contact">CONTACT</a>
+        </nav>
+
+        <span class="availability">
+            <span class="status-dot"></span>
+            AVAILABLE TO EXPLORE
+        </span>
+    </div>
+
+    <main>
+
+        <!-- HERO SECTION -->
+
+        <section class="hero">
+
+            <div class="hero-intro">
+                <span class="eyebrow">PORTFOLIO / 2026</span>
+
+                <h1>
+                    SOHAM<br>
+                    <span>GOYAL.</span>
+                </h1>
+
+                <div class="roles">
+                    <span>Student</span>
+                    <span>Developer</span>
+                    <span>Creative Mind</span>
+                </div>
+
+                <p class="intro-text">
+                    Curious by nature. Creative by choice.
+                    Exploring technology, design and everything
+                    in between.
+                </p>
+
+                <a href="#projects" class="text-link">
+                    EXPLORE MY WORK ↗
+                </a>
+            </div>
+
+            <div class="hero-visual">
+
+                <div class="photo-card">
+                    <img src="assets/portrait.jpg"
+                         alt="Portrait of Soham Goyal"
+                         onerror="this.style.display='none'">
+
+                    <div class="photo-caption">
+                        <span>SOHAM GOYAL</span>
+                        <span>THE PERSON BEHIND THE PIXELS.</span>
+                    </div>
+
+                    <div class="photo-index">01 / 04</div>
+                </div>
+
+                <div class="location-card">
+                    <span class="small-label">CURRENTLY BASED IN</span>
+                    <h3>Nepal.</h3>
+                    <span class="muted">Always looking beyond.</span>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ABOUT SECTION -->
+
+        <section class="about section" id="about">
+
+            <div class="section-heading">
+                <span>01 — ABOUT ME</span>
+                <span>A LITTLE INTRODUCTION</span>
+            </div>
+
+            <div class="about-content">
+                <h2>
+                    I LIKE TO<br>
+                    <span>CREATE THINGS.</span>
+                </h2>
+
+                <div class="about-description">
+                    <p>
+                        I'm Soham, a student with an interest in
+                        technology, programming, design and
+                        creative experimentation.
+                    </p>
+
+                    <p>
+                        I enjoy exploring new ideas, learning how
+                        things work and turning imagination into
+                        something real.
+                    </p>
+
+                    <a href="#contact" class="text-link">
+                        GET TO KNOW ME ↗
+                    </a>
+                </div>
+            </div>
+
+        </section>
+
+
+        <!-- INTERESTS SECTION -->
+
+        <section class="interests section">
+
+            <div class="section-heading">
+                <span>02 — WHAT I EXPLORE</span>
+                <span>INTERESTS & CURIOSITY</span>
+            </div>
+
+            <div class="interest-grid">
+
+                <div class="interest-card">
+                    <span>01</span>
+                    <h3>Technology</h3>
+                    <p>Exploring the digital world and emerging technologies.</p>
+                </div>
+
+                <div class="interest-card">
+                    <span>02</span>
+                    <h3>Development</h3>
+                    <p>Building websites and experimenting with code.</p>
+                </div>
+
+                <div class="interest-card">
+                    <span>03</span>
+                    <h3>Design</h3>
+                    <p>Creating visual experiences and exploring aesthetics.</p>
+                </div>
+
+                <div class="interest-card">
+                    <span>04</span>
+                    <h3>Innovation</h3>
+                    <p>Turning interesting ideas into real projects.</p>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- PROJECTS SECTION -->
+
+        <section class="projects section" id="projects">
+
+            <div class="section-heading">
+                <span>03 — SELECTED WORK</span>
+                <span>THINGS I'VE BUILT</span>
+            </div>
+
+            <div class="projects-heading">
+                <h2>MY PROJECTS<span>.</span></h2>
+                <p>A collection of experiments, ideas and creations.</p>
+            </div>
+
+            <div class="project-grid">
+
+                <article class="project-card">
+                    <div class="project-number">PROJECT / 01</div>
+                    <div class="project-art art-one">
+                        <span>01</span>
+                    </div>
+                    <h3>Personal Website</h3>
+                    <p>My own corner of the internet.</p>
+                    <span class="project-tag">HTML / CSS / JS</span>
+                </article>
+
+                <article class="project-card">
+                    <div class="project-number">PROJECT / 02</div>
+                    <div class="project-art art-two">
+                        <span>02</span>
+                    </div>
+                    <h3>More Coming Soon</h3>
+                    <p>Ideas currently taking shape.</p>
+                    <span class="project-tag">IN DEVELOPMENT</span>
+                </article>
+
+            </div>
+
+        </section>
+
+
+        <!-- CONTACT SECTION -->
+
+        <section class="contact section" id="contact">
+
+            <div class="section-heading">
+                <span>04 — GET IN TOUCH</span>
+                <span>LET'S CONNECT</span>
+            </div>
+
+            <h2>HAVE AN IDEA?<br>
+                <span>LET'S TALK.</span>
+            </h2>
+
+            <a href="mailto:YOUR_EMAIL@example.com"
+               class="contact-button">
+                SAY HELLO ↗
+            </a>
+
+            <div class="social-links">
+                <a href="YOUR_INSTAGRAM_URL" target="_blank">INSTAGRAM ↗</a>
+                <a href="YOUR_GITHUB_URL" target="_blank">GITHUB ↗</a>
+                <a href="YOUR_LINKEDIN_URL" target="_blank">LINKEDIN ↗</a>
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer>
+        <span>© 2026 SOHAM GOYAL</span>
+        <span>DESIGNED WITH CURIOSITY.</span>
+        <a href="#">BACK TO TOP ↑</a>
+    </footer>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
