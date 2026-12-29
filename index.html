@@ -14,7 +14,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="./style.css?v=9">
+    <link rel="stylesheet" href="./style.css?v=10">
 </head>
 
 <body>
@@ -42,6 +42,7 @@
 
         <nav class="nav-links" id="primary-navigation" aria-label="Main navigation">
             <a href="#about">ABOUT</a>
+            <a href="#location">BIRATNAGAR</a>
             <a href="#work">WORK</a>
             <a href="#contact">CONTACT</a>
         </nav>
@@ -63,7 +64,7 @@
 
             <div class="hero-topline">
                 <span>INDEPENDENT CREATIVE PORTFOLIO</span>
-                <span>NEPAL — EARTH</span>
+                <span id="brt-clock">BIRATNAGAR, NP · 26.45°N 87.27°E</span>
             </div>
 
             <div class="hero-grid">
@@ -128,10 +129,12 @@
                 <span>TECHNOLOGY <i>✳</i></span>
                 <span>CREATIVITY <i>✳</i></span>
                 <span>EXPERIMENTATION <i>✳</i></span>
+                <span>BIRATNAGAR · NEPAL <i>✳</i></span>
                 <span>DESIGN <i>✳</i></span>
                 <span>TECHNOLOGY <i>✳</i></span>
                 <span>CREATIVITY <i>✳</i></span>
                 <span>EXPERIMENTATION <i>✳</i></span>
+                <span>BIRATNAGAR · NEPAL <i>✳</i></span>
             </div>
         </section>
 
@@ -164,6 +167,77 @@
                 </div>
             </div>
             <span class="section-watermark" aria-hidden="true">01</span>
+        </section>
+
+        <!-- BIRATNAGAR INTERACTIVE SHOWCASE -->
+        <section class="biratnagar section" id="location">
+            <div class="section-label" data-reveal>
+                <span>01.5 — LOCATION</span>
+                <span>BIRATNAGAR · KOSHI PROVINCE, NEPAL (26.45°N / 87.27°E)</span>
+            </div>
+
+            <div class="brt-header" data-reveal>
+                <div>
+                    <p class="brt-eyebrow">ROOTED IN THE EAST</p>
+                    <h2 class="brt-heading">Streets of<br><em>Biratnagar.</em></h2>
+                </div>
+
+                <div class="brt-controls" role="tablist" aria-label="Street photography filter mode">
+                    <button class="brt-mode-btn active" data-mode="golden" type="button">GOLDEN HOUR</button>
+                    <button class="brt-mode-btn" data-mode="flash" type="button">90s FLASH</button>
+                    <button class="brt-mode-btn" data-mode="noir" type="button">MONSOON NOIR</button>
+                </div>
+            </div>
+
+            <div class="brt-grid" data-mode="golden" id="brt-grid">
+                <article class="brt-card" data-reveal data-title="Main Road Dusk · Biratnagar" data-coord="26.4525° N, 87.2718° E">
+                    <div class="brt-media">
+                        <img src="./assets/biratnagar-1.jpg" alt="Golden hour street with rickshaws and brick buildings in Biratnagar">
+                        <span class="brt-badge">01 / MAIN ROAD</span>
+                        <div class="brt-grain"></div>
+                    </div>
+                    <div class="brt-meta">
+                        <h3>Main Road Dusk</h3>
+                        <span>26.4525° N · 87.2718° E</span>
+                    </div>
+                </article>
+
+                <article class="brt-card" data-reveal data-title="Evening Pulse · Traffic Chowk" data-coord="26.4551° N, 87.2713° E">
+                    <div class="brt-media">
+                        <img src="./assets/biratnagar-2.jpg" alt="Evening lights and traffic in Biratnagar">
+                        <span class="brt-badge">02 / TRAFFIC CHOWK</span>
+                        <div class="brt-grain"></div>
+                    </div>
+                    <div class="brt-meta">
+                        <h3>Evening Pulse</h3>
+                        <span>26.4551° N · 87.2713° E</span>
+                    </div>
+                </article>
+
+                <article class="brt-card" data-reveal data-title="Monsoon Reflections · Quiet Lanes" data-coord="26.4498° N, 87.2690° E">
+                    <div class="brt-media">
+                        <img src="./assets/biratnagar-3.jpg" alt="Rain-slicked neighborhood lane in Biratnagar">
+                        <span class="brt-badge">03 / QUIET LANES</span>
+                        <div class="brt-grain"></div>
+                    </div>
+                    <div class="brt-meta">
+                        <h3>Monsoon Reflections</h3>
+                        <span>26.4498° N · 87.2690° E</span>
+                    </div>
+                </article>
+
+                <article class="brt-card" data-reveal data-title="Border Town Energy · Koshi Highway" data-coord="26.4612° N, 87.2756° E">
+                    <div class="brt-media">
+                        <img src="./assets/biratnagar-4.jpg" alt="Wide highway scene in Koshi Province, Nepal">
+                        <span class="brt-badge">04 / KOSHI HIGHWAY</span>
+                        <div class="brt-grain"></div>
+                    </div>
+                    <div class="brt-meta">
+                        <h3>Border Town Energy</h3>
+                        <span>26.4612° N · 87.2756° E</span>
+                    </div>
+                </article>
+            </div>
         </section>
 
         <!-- INTERESTS -->
@@ -303,6 +377,21 @@
         </section>
     </main>
 
+    <!-- LIGHTBOX OVERLAY FOR STREET CARDS -->
+    <div class="brt-lightbox" id="brt-lightbox" aria-hidden="true">
+        <button class="brt-lightbox-close" id="brt-lightbox-close" type="button" aria-label="Close photo">✕</button>
+        <img id="brt-lightbox-img" src="" alt="">
+        <div class="brt-lightbox-caption">
+            <span id="brt-lightbox-title"></span>
+            <span id="brt-lightbox-coord"></span>
+        </div>
+    </div>
+
+    <!-- FLOATING PREVIEW FOR INTEREST ROWS -->
+    <div class="interest-float" id="interest-float" aria-hidden="true">
+        <span id="interest-float-label">01</span>
+    </div>
+
     <!-- FOOTER -->
     <footer class="footer">
         <a href="#home" class="footer-logo">SG®</a>
@@ -317,6 +406,6 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.14.2/gsap.min.js" defer></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.14.2/ScrollTrigger.min.js" defer></script>
     <script src="https://cdn.jsdelivr.net/npm/lenis@1.3.17/dist/lenis.min.js" defer></script>
-    <script src="./script.js?v=9" defer></script>
+    <script src="./script.js?v=10" defer></script>
 </body>
 </html>
