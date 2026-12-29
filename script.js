@@ -186,7 +186,7 @@ document.addEventListener("DOMContentLoaded", () => {
             }
         }, { passive: true });
 
-        document.querySelectorAll("a, button, .project-card, .interest-item").forEach((element) => {
+        document.querySelectorAll("a, button, .project-card, .interest-item, .brt-card").forEach((element) => {
             element.addEventListener("mouseenter", () => cursorOutline?.classList.add("hover"));
             element.addEventListener("mouseleave", () => cursorOutline?.classList.remove("hover"));
         });
@@ -483,6 +483,109 @@ document.addEventListener("DOMContentLoaded", () => {
     if (scrollTriggerReady) {
         window.addEventListener("load", () => ScrollTrigger.refresh(), { once: true });
         window.setTimeout(() => ScrollTrigger.refresh(), 500);
+    }
+
+    /* =====================================
+       13. BIRATNAGAR LIVE CLOCK
+    ===================================== */
+    const brtClock = document.getElementById("brt-clock");
+    if (brtClock) {
+        const updateClock = () => {
+            const time = new Intl.DateTimeFormat("en-US", {
+                timeZone: "Asia/Kathmandu",
+                hour: "2-digit",
+                minute: "2-digit",
+                second: "2-digit",
+                hour12: true
+            }).format(new Date());
+            brtClock.textContent = `BIRATNAGAR, NP · ${time}`;
+        };
+        updateClock();
+        window.setInterval(updateClock, 1000);
+    }
+
+    /* =====================================
+       14. BIRATNAGAR MODE SWITCHER & 3D TILT
+    ===================================== */
+    const brtGrid = document.getElementById("brt-grid");
+    document.querySelectorAll(".brt-mode-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+            document.querySelectorAll(".brt-mode-btn").forEach((b) => b.classList.remove("active"));
+            btn.classList.add("active");
+            if (brtGrid) brtGrid.setAttribute("data-mode", btn.dataset.mode);
+        });
+    });
+
+    const lightbox = document.getElementById("brt-lightbox");
+    const lightboxImg = document.getElementById("brt-lightbox-img");
+    const lightboxTitle = document.getElementById("brt-lightbox-title");
+    const lightboxCoord = document.getElementById("brt-lightbox-coord");
+    const lightboxClose = document.getElementById("brt-lightbox-close");
+
+    document.querySelectorAll(".brt-card").forEach((card) => {
+        const media = card.querySelector(".brt-media");
+        const img = card.querySelector("img");
+
+        if (hasFinePointer && gsapReady && !prefersReducedMotion && media) {
+            card.addEventListener("mousemove", (event) => {
+                const rect = card.getBoundingClientRect();
+                const x = (event.clientX - rect.left) / rect.width - 0.5;
+                const y = (event.clientY - rect.top) / rect.height - 0.5;
+                gsap.to(media, {
+                    rotateY: x * 8,
+                    rotateX: -y * 8,
+                    transformPerspective: 900,
+                    duration: 0.45,
+                    ease: "power2.out",
+                    overwrite: "auto"
+                });
+            });
+            card.addEventListener("mouseleave", () => {
+                gsap.to(media, { rotateX: 0, rotateY: 0, duration: 0.85, ease: "elastic.out(1, 0.5)" });
+            });
+        }
+
+        card.addEventListener("click", () => {
+            if (!lightbox || !img) return;
+            lightboxImg.src = img.src;
+            lightboxTitle.textContent = card.dataset.title || "";
+            lightboxCoord.textContent = card.dataset.coord || "";
+            lightbox.classList.add("open");
+            lightbox.setAttribute("aria-hidden", "false");
+        });
+    });
+
+    const closeLightbox = () => {
+        if (!lightbox) return;
+        lightbox.classList.remove("open");
+        lightbox.setAttribute("aria-hidden", "true");
+    };
+    lightboxClose?.addEventListener("click", closeLightbox);
+    lightbox?.addEventListener("click", (e) => { if (e.target === lightbox) closeLightbox(); });
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeLightbox(); });
+
+    /* =====================================
+       15. INTEREST FLOATING CURSOR BADGE
+    ===================================== */
+    const interestFloat = document.getElementById("interest-float");
+    const interestFloatLabel = document.getElementById("interest-float-label");
+
+    if (hasFinePointer && interestFloat) {
+        window.addEventListener("mousemove", (e) => {
+            interestFloat.style.left = `${e.clientX}px`;
+            interestFloat.style.top = `${e.clientY}px`;
+        }, { passive: true });
+
+        document.querySelectorAll(".interest-item").forEach((item) => {
+            const num = item.querySelector(".interest-number")?.textContent || "↗";
+            item.addEventListener("mouseenter", () => {
+                if (interestFloatLabel) interestFloatLabel.textContent = num;
+                interestFloat.classList.add("show");
+            });
+            item.addEventListener("mouseleave", () => {
+                interestFloat.classList.remove("show");
+            });
+        });
     }
 
     /* Keep Lenis available for browser debugging if needed. */
