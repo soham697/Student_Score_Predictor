@@ -31,10 +31,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     window.addEventListener("load", () => {
         setTimeout(() => {
-            if (loader) {
-                loader.classList.add("hide");
-            }
-
+            if (loader) loader.classList.add("hide");
             startHeroAnimation();
         }, 1000);
     });
@@ -47,21 +44,15 @@ document.addEventListener("DOMContentLoaded", () => {
     function startHeroAnimation() {
 
         const heroTimeline = gsap.timeline({
-            defaults: {
-                ease: "power4.out"
-            }
+            defaults: { ease: "power4.out" }
         });
 
         heroTimeline
             .from(".hero-topline", {
-                y: -25,
-                opacity: 0,
-                duration: 0.8
+                y: -25, opacity: 0, duration: 0.8
             })
             .from(".eyebrow", {
-                y: 25,
-                opacity: 0,
-                duration: 0.8
+                y: 25, opacity: 0, duration: 0.8
             }, "-=0.3")
             .from(".hero h1", {
                 y: 100,
@@ -70,14 +61,10 @@ document.addEventListener("DOMContentLoaded", () => {
                 duration: 1.2
             }, "-=0.45")
             .from(".hero-description", {
-                y: 35,
-                opacity: 0,
-                duration: 0.8
+                y: 35, opacity: 0, duration: 0.8
             }, "-=0.6")
             .from(".discover", {
-                y: 25,
-                opacity: 0,
-                duration: 0.7
+                y: 25, opacity: 0, duration: 0.7
             }, "-=0.5")
             .from(".hero-visual", {
                 y: 80,
@@ -86,9 +73,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 duration: 1.3
             }, "-=1")
             .from(".hero-bottom", {
-                opacity: 0,
-                y: 20,
-                duration: 0.7
+                opacity: 0, y: 20, duration: 0.7
             }, "-=0.5");
     }
 
@@ -209,7 +194,9 @@ document.addEventListener("DOMContentLoaded", () => {
 
     if (window.matchMedia("(pointer: fine)").matches) {
 
-        document.querySelectorAll(".nav-cta, .contact-link, .discover").forEach((button) => {
+        document.querySelectorAll(
+            ".nav-cta, .contact-link, .discover"
+        ).forEach((button) => {
 
             button.addEventListener("mousemove", (event) => {
 
@@ -248,8 +235,11 @@ document.addEventListener("DOMContentLoaded", () => {
 
     document.querySelectorAll(".interest-item").forEach((item) => {
 
+        const heading = item.querySelector("h3");
+        if (!heading) return;
+
         item.addEventListener("mouseenter", () => {
-            gsap.to(item.querySelector("h3"), {
+            gsap.to(heading, {
                 x: 15,
                 duration: 0.4,
                 ease: "power3.out"
@@ -257,7 +247,7 @@ document.addEventListener("DOMContentLoaded", () => {
         });
 
         item.addEventListener("mouseleave", () => {
-            gsap.to(item.querySelector("h3"), {
+            gsap.to(heading, {
                 x: 0,
                 duration: 0.4,
                 ease: "power3.out"
@@ -275,6 +265,9 @@ document.addEventListener("DOMContentLoaded", () => {
 
         document.querySelectorAll(".project-card").forEach((card) => {
 
+            const visual = card.querySelector(".project-visual");
+            if (!visual) return;
+
             card.addEventListener("mousemove", (event) => {
 
                 const rect = card.getBoundingClientRect();
@@ -285,7 +278,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 const rotateY = ((x / rect.width) - 0.5) * 8;
                 const rotateX = ((0.5 - y / rect.height)) * 8;
 
-                gsap.to(card.querySelector(".project-visual"), {
+                gsap.to(visual, {
                     rotateX,
                     rotateY,
                     duration: 0.5,
@@ -297,7 +290,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
             card.addEventListener("mouseleave", () => {
 
-                gsap.to(card.querySelector(".project-visual"), {
+                gsap.to(visual, {
                     rotateX: 0,
                     rotateY: 0,
                     duration: 0.8,
@@ -357,7 +350,219 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
     /* =====================================
-       13. REFRESH SCROLL TRIGGERS
+       13. PARTICLE UNIVERSE
+    ===================================== */
+
+    const canvas = document.getElementById("particle-canvas");
+    const ctx = canvas ? canvas.getContext("2d") : null;
+    const glow = document.querySelector(".cursor-glow");
+
+    const reducedMotion = window.matchMedia(
+        "(prefers-reduced-motion: reduce)"
+    ).matches;
+
+    const isMobile = window.matchMedia(
+        "(max-width: 768px), (pointer: coarse)"
+    ).matches;
+
+    if (canvas && ctx && !reducedMotion) {
+
+        const pointer = {
+            x: -1000,
+            y: -1000,
+            active: false
+        };
+
+        let particles = [];
+        let width = 0;
+        let height = 0;
+
+        const PARTICLE_COUNT = isMobile ? 32 : 75;
+        const CONNECTION_DISTANCE = isMobile ? 85 : 125;
+        const MOUSE_RADIUS = isMobile ? 0 : 150;
+
+        class Particle {
+
+            constructor() {
+                this.reset(true);
+            }
+
+            reset(initial = false) {
+
+                this.x = Math.random() * width;
+                this.y = initial
+                    ? Math.random() * height
+                    : height + 10;
+
+                this.vx = (Math.random() - 0.5) * 0.35;
+                this.vy = (Math.random() - 0.5) * 0.35;
+
+                this.radius = Math.random() * 1.5 + 0.5;
+                this.alpha = Math.random() * 0.45 + 0.2;
+            }
+
+            update() {
+
+                this.x += this.vx;
+                this.y += this.vy;
+
+                if (pointer.active && MOUSE_RADIUS > 0) {
+
+                    const dx = this.x - pointer.x;
+                    const dy = this.y - pointer.y;
+                    const distance = Math.sqrt(dx * dx + dy * dy);
+
+                    if (distance < MOUSE_RADIUS && distance > 0) {
+
+                        const force =
+                            (MOUSE_RADIUS - distance) / MOUSE_RADIUS;
+
+                        this.x += (dx / distance) * force * 1.8;
+                        this.y += (dy / distance) * force * 1.8;
+                    }
+                }
+
+                if (this.x < -10) this.x = width + 10;
+                if (this.x > width + 10) this.x = -10;
+                if (this.y < -10) this.y = height + 10;
+                if (this.y > height + 10) this.y = -10;
+            }
+
+            draw() {
+
+                ctx.beginPath();
+
+                ctx.arc(
+                    this.x,
+                    this.y,
+                    this.radius,
+                    0,
+                    Math.PI * 2
+                );
+
+                ctx.fillStyle =
+                    `rgba(200, 55, 50, ${this.alpha})`;
+
+                ctx.fill();
+            }
+        }
+
+
+        function resizeCanvas() {
+
+            const dpr = Math.min(
+                window.devicePixelRatio || 1,
+                1.5
+            );
+
+            width = window.innerWidth;
+            height = window.innerHeight;
+
+            canvas.width = Math.round(width * dpr);
+            canvas.height = Math.round(height * dpr);
+
+            canvas.style.width = width + "px";
+            canvas.style.height = height + "px";
+
+            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+            particles = Array.from(
+                { length: PARTICLE_COUNT },
+                () => new Particle()
+            );
+        }
+
+
+        function drawConnections() {
+
+            for (let i = 0; i < particles.length; i++) {
+
+                for (let j = i + 1; j < particles.length; j++) {
+
+                    const a = particles[i];
+                    const b = particles[j];
+
+                    const dx = a.x - b.x;
+                    const dy = a.y - b.y;
+
+                    const distance = Math.sqrt(
+                        dx * dx + dy * dy
+                    );
+
+                    if (distance < CONNECTION_DISTANCE) {
+
+                        const opacity =
+                            (1 - distance / CONNECTION_DISTANCE) * 0.16;
+
+                        ctx.beginPath();
+                        ctx.moveTo(a.x, a.y);
+                        ctx.lineTo(b.x, b.y);
+
+                        ctx.strokeStyle =
+                            `rgba(200, 55, 50, ${opacity})`;
+
+                        ctx.lineWidth = 0.6;
+                        ctx.stroke();
+                    }
+                }
+            }
+        }
+
+
+        function animateParticles() {
+
+            ctx.clearRect(0, 0, width, height);
+
+            particles.forEach((particle) => {
+                particle.update();
+                particle.draw();
+            });
+
+            drawConnections();
+
+            requestAnimationFrame(animateParticles);
+        }
+
+
+        function movePointer(event) {
+
+            pointer.x = event.clientX;
+            pointer.y = event.clientY;
+            pointer.active = true;
+
+            if (glow) {
+                glow.style.setProperty(
+                    "--mouse-x",
+                    pointer.x + "px"
+                );
+
+                glow.style.setProperty(
+                    "--mouse-y",
+                    pointer.y + "px"
+                );
+            }
+        }
+
+
+        window.addEventListener("mousemove", movePointer);
+
+        window.addEventListener("mouseout", (event) => {
+
+            if (!event.relatedTarget) {
+                pointer.active = false;
+            }
+
+        });
+
+        window.addEventListener("resize", resizeCanvas);
+
+        resizeCanvas();
+        animateParticles();
+    }
+
+
+    /* =====================================
+       14. REFRESH SCROLL TRIGGERS
     ===================================== */
 
     window.addEventListener("load", () => {
