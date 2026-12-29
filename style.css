@@ -768,12 +768,8 @@ footer {
     opacity: 1;
     transform: translateY(0);
 }
-/* CUSTOM CURSOR */
-
 @media (pointer: fine) {
-    body,
-    a,
-    button {
+    body, a, button {
         cursor: none;
     }
 
@@ -810,3 +806,5 @@ footer {
         background: rgba(216, 43, 39, .08);
     }
 }
+
+
