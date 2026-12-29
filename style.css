@@ -496,3 +496,87 @@ img { display: block; max-width: 100%; }
     *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
     #particle-canvas, .cursor-glow { display: none !important; }
 }
+/* Tuned Selected Work marks + hover telemetry */
+.art-svg {
+    position: relative;
+    z-index: 2;
+    color: var(--ink);
+    transition: transform .65s var(--ease), filter .45s ease;
+}
+
+.art-hover-tag {
+    position: absolute;
+    bottom: 14%;
+    left: 50%;
+    z-index: 4;
+    padding: 5px 10px;
+    border: 1px solid rgba(243, 239, 231, .28);
+    background: rgba(23, 23, 21, .86);
+    color: #f3efe7;
+    font-size: 7px;
+    font-weight: 700;
+    letter-spacing: 1.8px;
+    white-space: nowrap;
+    transform: translate(-50%, 8px);
+    opacity: 0;
+    transition: opacity .35s var(--ease), transform .45s var(--ease);
+}
+
+.project-card:hover .art-hover-tag {
+    opacity: 1;
+    transform: translate(-50%, 0);
+}
+
+/* 01: Colophon press ring */
+.stamp-ring {
+    transform-origin: 90px 90px;
+    transition: transform 1.2s var(--ease);
+}
+.project-card:hover .stamp-ring {
+    transform: rotate(45deg);
+}
+.project-card:hover .art-svg-stamp {
+    transform: scale(1.05);
+}
+
+/* 02: Telemetry plot */
+.plot-target {
+    transform-origin: 162px 32px;
+    transition: transform .45s var(--ease);
+}
+.project-card:hover .plot-target {
+    transform: scale(1.35);
+}
+.project-card:hover .art-svg-plot {
+    transform: translateY(-4px) scale(1.03);
+}
+
+/* 03: CRT scanlines & button actuation */
+.project-art-three {
+    overflow: hidden;
+}
+.crt-scanlines {
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    pointer-events: none;
+    opacity: .22;
+    background: repeating-linear-gradient(
+        to bottom,
+        transparent 0px,
+        transparent 3px,
+        rgba(243, 239, 231, .16) 4px
+    );
+}
+.crt-dpad, .crt-buttons {
+    transition: transform .4s var(--ease);
+}
+.project-card:hover .crt-dpad {
+    transform: translate(-2px, 2px);
+}
+.project-card:hover .crt-buttons {
+    transform: translate(2px, -2px);
+}
+.project-card:hover .art-svg-crt {
+    transform: scale(1.04);
+}
