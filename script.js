@@ -75,5 +75,5 @@ if (
             cursorOutline.classList.remove("hover");
         });
     });
-}
+
 
