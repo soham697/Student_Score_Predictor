@@ -1,10 +1,7 @@
 
 document.addEventListener("DOMContentLoaded", () => {
 
-    // =================================
     // INTRO LOADING SCREEN
-    // =================================
-
     const loader = document.getElementById("loader");
 
     window.addEventListener("load", () => {
@@ -15,10 +12,7 @@ document.addEventListener("DOMContentLoaded", () => {
         }
     });
 
-    // =================================
     // REVEAL SECTIONS ON SCROLL
-    // =================================
-
     const sections = document.querySelectorAll(".section");
 
     const observer = new IntersectionObserver((entries) => {
@@ -37,10 +31,7 @@ document.addEventListener("DOMContentLoaded", () => {
         observer.observe(section);
     });
 
-    // =================================
     // PREMIUM CUSTOM CURSOR
-    // =================================
-
     const cursorDot = document.querySelector(".cursor-dot");
     const cursorOutline = document.querySelector(".cursor-outline");
 
@@ -87,7 +78,6 @@ document.addEventListener("DOMContentLoaded", () => {
             });
 
         });
-
     }
 
 });
