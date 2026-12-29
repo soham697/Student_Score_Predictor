@@ -8,6 +8,8 @@
     <meta property="og:title" content="Soham Goyal® — Creative Portfolio">
     <meta property="og:description" content="A curious mind exploring the intersection of technology, design and creativity.">
     <meta property="og:type" content="website">
+    <meta property="og:url" content="https://sohamgoyal.com.np/">
+    <meta property="og:image" content="https://sohamgoyal.com.np/assets/portrait.jpg">
     <link rel="canonical" href="https://sohamgoyal.com.np/">
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23171715'/%3E%3Ctext x='50%25' y='56%25' dominant-baseline='middle' text-anchor='middle' fill='%23f3efe7' font-family='Georgia,serif' font-size='30' font-weight='700'%3ESG%3C/text%3E%3Ccircle cx='51' cy='16' r='6' fill='%23c83732'/%3E%3C/svg%3E">
 
@@ -22,7 +24,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="./style.css?v=13">
+    <link rel="stylesheet" href="./style.css?v=14">
 </head>
 
 <body>
@@ -40,30 +42,32 @@
     <canvas id="particle-canvas" aria-hidden="true"></canvas>
     <div class="cursor-glow" aria-hidden="true"></div>
     <div class="cursor-dot" aria-hidden="true"></div>
-    <div class="cursor-outline" aria-hidden="true"></div>
+    <div class="cursor-outline" aria-hidden="true"><span class="cursor-label" id="cursor-label"></span></div>
     <div class="noise-overlay" aria-hidden="true"></div>
     <div class="scroll-progress" aria-hidden="true"><span></span></div>
     <div class="page-wipe" id="page-wipe" aria-hidden="true"><span>SG®</span></div>
+    <div class="section-hud" id="section-hud" aria-hidden="true">01 / HERO</div>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
     <!-- NAVIGATION -->
     <header class="navbar">
-        <a href="#home" class="brand" aria-label="Soham Goyal, home">SG<span>®</span></a>
+        <a href="#home" class="brand" aria-label="Soham Goyal, home" data-cursor="TOP">SG<span>®</span></a>
 
         <nav class="nav-links" id="primary-navigation" aria-label="Main navigation">
-            <a href="#about">ABOUT</a>
-            <a href="#location">BIRATNAGAR</a>
-            <a href="#work">WORK</a>
-            <a href="#contact">CONTACT</a>
+            <a href="#about" data-cursor="JUMP">ABOUT</a>
+            <a href="#location" data-cursor="JUMP">BIRATNAGAR</a>
+            <a href="#work" data-cursor="JUMP">WORK</a>
+            <a href="#contact" data-cursor="JUMP">CONTACT</a>
         </nav>
 
         <div class="nav-actions">
-            <button class="cmd-trigger magnetic" id="cmd-trigger" type="button" aria-label="Open command palette" title="Ctrl+K">
+            <button class="cmd-trigger magnetic" id="cmd-trigger" type="button" aria-label="Open command palette" title="Ctrl+K" data-cursor="CMD">
                 ⌘K
             </button>
-            <button class="theme-toggle magnetic" id="theme-toggle" type="button" aria-label="Toggle dark mode" aria-pressed="false">
+            <button class="theme-toggle magnetic" id="theme-toggle" type="button" aria-label="Toggle dark mode" aria-pressed="false" data-cursor="MODE">
                 <span class="theme-icon">◐</span>
             </button>
-            <a href="#contact" class="nav-cta magnetic">
+            <a href="#contact" class="nav-cta magnetic" data-cursor="JUMP">
                 LET'S TALK <span>↗</span>
             </a>
         </div>
@@ -75,7 +79,7 @@
 
     <main>
         <!-- HERO -->
-        <section class="hero" id="home">
+        <section class="hero" id="home" data-hud="01 / HERO">
             <div class="hero-orbit hero-orbit-one" aria-hidden="true"></div>
             <div class="hero-orbit hero-orbit-two" aria-hidden="true"></div>
 
@@ -100,7 +104,7 @@
                         Always learning. Always building.
                     </p>
 
-                    <a href="#about" class="discover magnetic">
+                    <a href="#about" class="discover magnetic" data-cursor="JUMP">
                         <span class="discover-icon">↓</span>
                         DISCOVER MY WORLD
                     </a>
@@ -156,7 +160,7 @@
         </section>
 
         <!-- ABOUT -->
-        <section class="about section" id="about">
+        <section class="about section" id="about" data-hud="02 / ABOUT">
             <div class="section-label" data-reveal>
                 <span>01 — ABOUT</span>
                 <span>A LITTLE INTRODUCTION</span>
@@ -182,12 +186,18 @@
                     </p>
                     <span class="about-mark">SG®</span>
                 </div>
+
+                <div class="currently-strip" data-reveal aria-label="Currently exploring">
+                    <div><span>SHIPPING</span><strong>v6.4 Editorial Build</strong></div>
+                    <div><span>EXPLORING</span><strong>Python &amp; ML Pipelines</strong></div>
+                    <div><span>BASE</span><strong>Biratnagar, Koshi</strong></div>
+                </div>
             </div>
             <span class="section-watermark" aria-hidden="true">01</span>
         </section>
 
         <!-- BIRATNAGAR INTERACTIVE SHOWCASE -->
-        <section class="biratnagar section" id="location">
+        <section class="biratnagar section" id="location" data-hud="02.5 / BIRATNAGAR">
             <div class="section-label" data-reveal>
                 <span>01.5 — LOCATION</span>
                 <span>BIRATNAGAR · KOSHI PROVINCE, NEPAL (26.45°N / 87.27°E)</span>
@@ -215,7 +225,9 @@
             </div>
 
             <div class="brt-grid" data-mode="golden" id="brt-grid">
-                <article class="brt-card" data-reveal data-index="0" data-title="Main Road Dusk · Biratnagar" data-coord="26.4525° N, 87.2718° E">
+                <div class="brt-shutter" id="brt-shutter" aria-hidden="true"></div>
+
+                <article class="brt-card" data-reveal data-cursor="ZOOM" data-index="0" data-title="Main Road Dusk · Biratnagar" data-coord="26.4525° N, 87.2718° E">
                     <div class="brt-media">
                         <img src="./assets/biratnagar-1.jpg?v=3" alt="Golden hour street with rickshaws and brick buildings in Biratnagar">
                         <span class="brt-badge">01 / MAIN ROAD</span>
@@ -227,7 +239,7 @@
                     </div>
                 </article>
 
-                <article class="brt-card" data-reveal data-index="1" data-title="Evening Pulse · Traffic Chowk" data-coord="26.4551° N, 87.2713° E">
+                <article class="brt-card" data-reveal data-cursor="ZOOM" data-index="1" data-title="Evening Pulse · Traffic Chowk" data-coord="26.4551° N, 87.2713° E">
                     <div class="brt-media">
                         <img src="./assets/biratnagar-4.jpg?v=3" alt="Evening lights and traffic in Biratnagar">
                         <span class="brt-badge">02 / TRAFFIC CHOWK</span>
@@ -239,7 +251,7 @@
                     </div>
                 </article>
 
-                <article class="brt-card" data-reveal data-index="2" data-title="Monsoon Reflections · Quiet Lanes" data-coord="26.4498° N, 87.2690° E">
+                <article class="brt-card" data-reveal data-cursor="ZOOM" data-index="2" data-title="Monsoon Reflections · Quiet Lanes" data-coord="26.4498° N, 87.2690° E">
                     <div class="brt-media">
                         <img src="./assets/biratnagar-2.jpg?v=3" alt="Rain-slicked neighborhood lane in Biratnagar">
                         <span class="brt-badge">03 / QUIET LANES</span>
@@ -251,7 +263,7 @@
                     </div>
                 </article>
 
-                <article class="brt-card" data-reveal data-index="3" data-title="Border Town Energy · Koshi Highway" data-coord="26.4612° N, 87.2756° E">
+                <article class="brt-card" data-reveal data-cursor="ZOOM" data-index="3" data-title="Border Town Energy · Koshi Highway" data-coord="26.4612° N, 87.2756° E">
                     <div class="brt-media">
                         <img src="./assets/biratnagar-3.jpg?v=3" alt="Wide highway scene in Koshi Province, Nepal">
                         <span class="brt-badge">04 / KOSHI HIGHWAY</span>
@@ -266,29 +278,29 @@
         </section>
 
         <!-- INTERESTS -->
-        <section class="interests section" id="interests">
+        <section class="interests section" id="interests" data-hud="03 / INTERESTS">
             <div class="section-label" data-reveal>
                 <span>02 — INTERESTS</span>
                 <span>THINGS THAT INSPIRE ME</span>
             </div>
 
             <div class="interest-list">
-                <div class="interest-item" data-reveal>
+                <div class="interest-item" data-reveal data-cursor="VIEW">
                     <span class="interest-number">01</span>
                     <h3>Technology</h3>
                     <span class="interest-arrow">↗</span>
                 </div>
-                <div class="interest-item" data-reveal>
+                <div class="interest-item" data-reveal data-cursor="VIEW">
                     <span class="interest-number">02</span>
                     <h3>Creative Design</h3>
                     <span class="interest-arrow">↗</span>
                 </div>
-                <div class="interest-item" data-reveal>
+                <div class="interest-item" data-reveal data-cursor="VIEW">
                     <span class="interest-number">03</span>
                     <h3>Artificial Intelligence</h3>
                     <span class="interest-arrow">↗</span>
                 </div>
-                <div class="interest-item" data-reveal>
+                <div class="interest-item" data-reveal data-cursor="VIEW">
                     <span class="interest-number">04</span>
                     <h3>Experimentation</h3>
                     <span class="interest-arrow">↗</span>
@@ -301,7 +313,7 @@
         </section>
 
         <!-- WORK -->
-        <section class="work section" id="work">
+        <section class="work section" id="work" data-hud="03.5 / WORK">
             <div class="section-label" data-reveal>
                 <span>03 — SELECTED WORK</span>
                 <span>IDEAS INTO REALITY</span>
@@ -313,7 +325,7 @@
             </div>
 
             <div class="project-grid">
-                <article class="project-card project-one" data-reveal data-case="portfolio">
+                <article class="project-card project-one" data-reveal data-cursor="INSPECT" data-case="portfolio">
                     <div class="project-visual">
                         <div class="project-art project-art-one" aria-hidden="true">
                             <span class="art-ring art-ring-one"></span>
@@ -333,7 +345,7 @@
                     </div>
                 </article>
 
-                <article class="project-card project-two" data-reveal data-case="predictor">
+                <article class="project-card project-two" data-reveal data-cursor="INSPECT" data-case="predictor">
                     <div class="project-visual">
                         <div class="project-art project-art-two" aria-hidden="true">
                             <span class="art-grid-lines"></span>
@@ -357,7 +369,7 @@
         </section>
 
         <!-- CONTACT -->
-        <section class="contact section" id="contact">
+        <section class="contact section" id="contact" data-hud="04 / CONTACT">
             <div class="contact-glow" aria-hidden="true"></div>
             <div class="section-label" data-reveal>
                 <span>04 — CONTACT</span>
@@ -373,10 +385,10 @@
             </h2>
 
             <div class="contact-actions" data-reveal>
-                <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=gsoham164%40gmail.com" class="contact-link magnetic" target="_blank" rel="noopener noreferrer">
+                <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=gsoham164%40gmail.com" class="contact-link magnetic" target="_blank" rel="noopener noreferrer" data-cursor="MAIL">
                     EMAIL ME <span>↗</span>
                 </a>
-                <button class="copy-email-btn magnetic" id="copy-email-btn" type="button">
+                <button class="copy-email-btn magnetic" id="copy-email-btn" type="button" data-cursor="COPY">
                     COPY ADDRESS
                 </button>
             </div>
@@ -386,16 +398,16 @@
 
             <div class="contact-socials" data-reveal aria-label="Contact and social profiles">
                 <span class="contact-social-label">FIND ME ELSEWHERE</span>
-                <a class="social-link magnetic" href="https://www.instagram.com/soham_agr15/" target="_blank" rel="noopener noreferrer" aria-label="Visit Soham on Instagram">
+                <a class="social-link magnetic" href="https://www.instagram.com/soham_agr15/" target="_blank" rel="noopener noreferrer" aria-label="Visit Soham on Instagram" data-cursor="OPEN">
                     INSTAGRAM <span>↗</span>
                 </a>
-                <a class="social-link magnetic" href="https://github.com/soham697" target="_blank" rel="noopener noreferrer" aria-label="Visit Soham on GitHub">
+                <a class="social-link magnetic" href="https://github.com/soham697" target="_blank" rel="noopener noreferrer" aria-label="Visit Soham on GitHub" data-cursor="OPEN">
                     GITHUB <span>↗</span>
                 </a>
-                <a class="social-link magnetic" href="https://sohamgoyal.com.np" target="_blank" rel="noopener noreferrer" aria-label="Visit the portfolio website">
+                <a class="social-link magnetic" href="https://sohamgoyal.com.np" target="_blank" rel="noopener noreferrer" aria-label="Visit the portfolio website" data-cursor="OPEN">
                     PORTFOLIO <span>↗</span>
                 </a>
-                <a class="social-link magnetic" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=gsoham164%40gmail.com" target="_blank" rel="noopener noreferrer" aria-label="Email Soham">
+                <a class="social-link magnetic" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=gsoham164%40gmail.com" target="_blank" rel="noopener noreferrer" aria-label="Email Soham" data-cursor="MAIL">
                     EMAIL <span>↗</span>
                 </a>
             </div>
@@ -427,6 +439,7 @@
             <p class="case-tag" id="case-tag">PROJECT SPEC</p>
             <h3 id="case-title"></h3>
             <p class="case-summary" id="case-summary"></p>
+            <div class="case-notes" id="case-notes"></div>
             <ul class="case-meta" id="case-meta"></ul>
             <a class="case-cta" id="case-cta" href="#" target="_blank" rel="noopener noreferrer">OPEN PROJECT ↗</a>
         </div>
@@ -459,6 +472,6 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.14.2/gsap.min.js" defer></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.14.2/ScrollTrigger.min.js" defer></script>
     <script src="https://cdn.jsdelivr.net/npm/lenis@1.3.17/dist/lenis.min.js" defer></script>
-    <script src="./script.js?v=13" defer></script>
+    <script src="./script.js?v=14" defer></script>
 </body>
 </html>
