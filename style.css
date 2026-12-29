@@ -831,5 +831,135 @@ footer {
     }
 }
 
+/* =================================
+   V3 — PREMIUM HERO ANIMATIONS
+================================= */
+
+.hero-topline {
+    animation: fadeDown 0.9s ease both;
+}
+
+.hero-copy .eyebrow {
+    animation: fadeUp 0.8s ease 0.2s both;
+}
+
+.hero-copy h1 {
+    animation: heroTitle 1.1s cubic-bezier(.16,1,.3,1) 0.3s both;
+}
+
+.hero-description {
+    animation: fadeUp 0.9s ease 0.65s both;
+}
+
+.discover {
+    animation: fadeUp 0.9s ease 0.8s both;
+}
+
+.portrait-frame {
+    animation: portraitReveal 1.2s cubic-bezier(.16,1,.3,1) 0.35s both;
+    transform-origin: center;
+}
+
+.portrait-frame img {
+    transition: transform 0.8s cubic-bezier(.2,.8,.2,1);
+}
+
+.portrait-frame:hover img {
+    transform: scale(1.045);
+}
+
+.portrait-sticker {
+    animation: stickerReveal 0.8s cubic-bezier(.16,1,.3,1) 1s both;
+}
+
+.side-info {
+    animation: fadeUp 0.9s ease 0.85s both;
+}
+
+.hero-bottom {
+    animation: fadeUp 0.9s ease 1s both;
+}
+
+/* Animation keyframes */
+
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeDown {
+    from {
+        opacity: 0;
+        transform: translateY(-18px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes heroTitle {
+    from {
+        opacity: 0;
+        transform: translateY(45px);
+        filter: blur(8px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+        filter: blur(0);
+    }
+}
+
+@keyframes portraitReveal {
+    from {
+        opacity: 0;
+        transform: translateY(35px) scale(.94);
+        clip-path: inset(12% 0 12% 0);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+        clip-path: inset(0 0 0 0);
+    }
+}
+
+@keyframes stickerReveal {
+    from {
+        opacity: 0;
+        transform: rotate(-25deg) scale(.5);
+    }
+    to {
+        opacity: 1;
+        transform: rotate(0deg) scale(1);
+    }
+}
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+    .hero-topline,
+    .hero-copy .eyebrow,
+    .hero-copy h1,
+    .hero-description,
+    .discover,
+    .portrait-frame,
+    .portrait-sticker,
+    .side-info,
+    .hero-bottom {
+        animation: none !important;
+        opacity: 1;
+        transform: none;
+        filter: none;
+        clip-path: none;
+    }
+}
+
 
 
