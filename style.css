@@ -90,9 +90,9 @@ img { display: block; max-width: 100%; }
 .page-wipe.exit { transform: translateY(-102%); }
 
 /* Custom cursor + label */
-.cursor-dot, .cursor-outline { position: fixed; top: 0; left: 0; z-index: 100001; border-radius: 50%; pointer-events: none; opacity: 0; transform: translate(-50%, -50%); }
-.cursor-dot { width: 5px; height: 5px; background: var(--red); }
-.cursor-outline { z-index: 100000; display: grid; width: 34px; height: 34px; place-items: center; border: 1px solid rgba(23,23,21,.52); transition: width .45s var(--ease), height .45s var(--ease), background .35s ease, border-color .35s ease; }
+.cursor-dot, .cursor-outline { position: fixed; top: 0; left: 0; border-radius: 50%; pointer-events: none; opacity: 0; transform: translate(-50%, -50%); }
+.cursor-dot { z-index: 900001; width: 5px; height: 5px; background: var(--red); }
+.cursor-outline { z-index: 900000; display: grid; width: 34px; height: 34px; place-items: center; border: 1px solid rgba(23,23,21,.52); transition: width .45s var(--ease), height .45s var(--ease), background .35s ease, border-color .35s ease; }
 :root[data-theme="dark"] .cursor-outline { border-color: rgba(243,239,231,.52); }
 .cursor-outline.hover { width: 76px; height: 76px; border-color: var(--red); background: rgba(200,55,50,.12); }
 .cursor-label { font-size: 7px; font-weight: 700; letter-spacing: 1.5px; color: var(--red); opacity: 0; transition: opacity .2s ease; }
@@ -173,6 +173,7 @@ img { display: block; max-width: 100%; }
 .portrait-crosshair-two { right: 17px; bottom: 17px; }
 .portrait-caption { display: flex; justify-content: space-between; gap: 15px; margin-top: 13px; color: var(--muted); font-size: 8px; font-weight: 600; letter-spacing: 1.6px; }
 .portrait-sticker { position: absolute; top: 22%; right: -36px; z-index: 4; display: grid; width: 75px; height: 75px; place-content: center; border-radius: 50%; background: var(--red); color: white; font: 600 20px/.95 var(--serif); text-align: center; transform: rotate(12deg) translateZ(50px); box-shadow: 0 12px 35px rgba(103,39,34,.15); }
+.portrait-sticker br + * { font-size: 12px; }
 .portrait-coordinate { position: absolute; bottom: 44px; left: -48px; color: var(--muted); font-size: 8px; letter-spacing: 1.7px; writing-mode: vertical-rl; transform: rotate(180deg); }
 .hero-orbit { position: absolute; z-index: 0; border: 1px solid rgba(200,55,50,.12); border-radius: 50%; pointer-events: none; }
 .hero-orbit-one { top: 19%; right: 23%; width: 390px; aspect-ratio: 1; }
@@ -245,7 +246,7 @@ img { display: block; max-width: 100%; }
 .brt-meta span { color: var(--muted); font-size: 8px; font-weight: 600; letter-spacing: 1.4px; white-space: nowrap; }
 
 /* Lightbox */
-.brt-lightbox { position: fixed; inset: 0; z-index: 500000; display: grid; place-items: center; padding: 40px var(--page-pad); background: rgba(23, 23, 21, .94); backdrop-filter: blur(10px); opacity: 0; visibility: hidden; transition: opacity .45s var(--ease), visibility .45s; }
+.brt-lightbox { position: fixed; inset: 0; z-index: 500000; cursor: auto; display: grid; place-items: center; padding: 40px var(--page-pad); background: rgba(23, 23, 21, .94); backdrop-filter: blur(10px); opacity: 0; visibility: hidden; transition: opacity .45s var(--ease), visibility .45s; }
 .brt-lightbox.open { opacity: 1; visibility: visible; }
 .brt-lightbox img { max-width: min(920px, 86vw); max-height: 76vh; object-fit: cover; border: 1px solid rgba(243,239,231,.2); }
 .brt-lightbox-close, .brt-lightbox-nav { position: absolute; width: 44px; height: 44px; border: 1px solid rgba(243,239,231,.35); border-radius: 50%; background: transparent; color: #f3efe7; font-size: 16px; cursor: pointer; }
@@ -255,7 +256,7 @@ img { display: block; max-width: 100%; }
 .brt-lightbox-caption { display: flex; justify-content: space-between; width: min(920px, 86vw); margin-top: 16px; color: #f3efe7; font-size: 9px; font-weight: 600; letter-spacing: 1.8px; }
 
 /* Project case-study drawer */
-.case-drawer { position: fixed; inset: 0; z-index: 600000; opacity: 0; visibility: hidden; transition: opacity .35s var(--ease), visibility .35s; }
+.case-drawer { position: fixed; inset: 0; z-index: 600000; cursor: auto; opacity: 0; visibility: hidden; transition: opacity .35s var(--ease), visibility .35s; }
 .case-drawer.open { opacity: 1; visibility: visible; }
 .case-drawer-backdrop { position: absolute; inset: 0; background: rgba(12, 12, 10, .65); backdrop-filter: blur(5px); }
 .case-drawer-panel { position: absolute; top: 0; right: 0; width: min(460px, 100vw); height: 100%; padding: 48px 32px; background: var(--paper); border-left: 1px solid var(--line); transform: translateX(100%); transition: transform .45s var(--ease); display: flex; flex-direction: column; gap: 18px; overflow-y: auto; }
@@ -270,7 +271,7 @@ img { display: block; max-width: 100%; }
 .case-cta { margin-top: auto; display: inline-flex; justify-content: center; padding: 15px 20px; background: var(--red); color: #f3efe7; font-size: 9px; font-weight: 700; letter-spacing: 1.8px; }
 
 /* Command palette */
-.cmd-modal { position: fixed; inset: 0; z-index: 700000; display: grid; place-items: start center; padding: 14vh var(--page-pad) 24px; background: rgba(12, 12, 10, .68); backdrop-filter: blur(6px); opacity: 0; visibility: hidden; transition: opacity .25s ease, visibility .25s; }
+.cmd-modal { position: fixed; inset: 0; z-index: 700000; cursor: auto; display: grid; place-items: start center; padding: 14vh var(--page-pad) 24px; background: rgba(12, 12, 10, .68); backdrop-filter: blur(6px); opacity: 0; visibility: hidden; transition: opacity .25s ease, visibility .25s; }
 .cmd-modal.open { opacity: 1; visibility: visible; }
 .cmd-box { width: min(560px, 100%); background: var(--paper); border: 1px solid var(--line); overflow: hidden; }
 #cmd-input { width: 100%; padding: 18px 20px; border: 0; border-bottom: 1px solid var(--line); background: transparent; color: var(--ink); font: 500 14px var(--sans); outline: none; }
@@ -478,6 +479,9 @@ img { display: block; max-width: 100%; }
 @media (pointer: fine) {
     body { cursor: none; }
     a, button { cursor: none; }
+    .case-drawer, .cmd-modal, .brt-lightbox,
+    .case-drawer button, .cmd-modal button, .brt-lightbox button,
+    .case-drawer a, .cmd-modal a, .brt-lightbox a { cursor: auto; }
     .cursor-dot, .cursor-outline { opacity: 1; }
 }
 @media (pointer: coarse) {
