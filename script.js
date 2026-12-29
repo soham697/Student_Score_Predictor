@@ -1,20 +1,32 @@
 
-// Reveal sections when they enter the screen
+document.addEventListener("DOMContentLoaded", () => {
 
-const sections = document.querySelectorAll(".section");
+    // Intro loading screen
+    const loader = document.getElementById("loader");
 
-const observer = new IntersectionObserver((entries) => {
-    entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-            entry.target.classList.add("visible");
-            observer.unobserve(entry.target);
-        }
+    window.addEventListener("load", () => {
+        setTimeout(() => {
+            loader.classList.add("hide");
+        }, 900);
     });
-}, {
-    threshold: 0.12
-});
 
-sections.forEach((section) => {
-    section.classList.add("reveal");
-    observer.observe(section);
+    // Reveal sections on scroll
+    const sections = document.querySelectorAll(".section");
+
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add("visible");
+                observer.unobserve(entry.target);
+            }
+        });
+    }, {
+        threshold: 0.12
+    });
+
+    sections.forEach(section => {
+        section.classList.add("reveal");
+        observer.observe(section);
+    });
+
 });
