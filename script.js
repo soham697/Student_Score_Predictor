@@ -1,5 +1,5 @@
 /* =========================================
-   SG — IMMERSIVE EDITORIAL 6.2
+   SG — IMMERSIVE EDITORIAL 6.3
    Interaction + motion engine
 ========================================= */
 
@@ -15,11 +15,8 @@ document.addEventListener("DOMContentLoaded", () => {
         gsap.registerPlugin(ScrollTrigger);
     }
 
-    /* =====================================
-       1. SMOOTH SCROLL
-    ===================================== */
+    /* 1. SMOOTH SCROLL */
     let lenis = null;
-
     if (!prefersReducedMotion && typeof window.Lenis !== "undefined") {
         lenis = new Lenis({
             duration: 1.15,
@@ -42,9 +39,7 @@ document.addEventListener("DOMContentLoaded", () => {
         }
     }
 
-    /* =====================================
-       2. LOADER + HERO INTRO
-    ===================================== */
+    /* 2. LOADER + HERO INTRO */
     const loader = document.getElementById("loader");
     const hero = document.querySelector(".hero");
     let introStarted = false;
@@ -54,7 +49,6 @@ document.addEventListener("DOMContentLoaded", () => {
         introStarted = true;
 
         if (loader) loader.classList.add("hide");
-
         if (!gsapReady || prefersReducedMotion) return;
 
         const timeline = gsap.timeline({ defaults: { ease: "power4.out" } });
@@ -71,9 +65,7 @@ document.addEventListener("DOMContentLoaded", () => {
     window.addEventListener("load", startHeroAnimation, { once: true });
     window.setTimeout(startHeroAnimation, 2600);
 
-    /* =====================================
-       3. SCROLL REVEALS + PROGRESS
-    ===================================== */
+    /* 3. SCROLL REVEALS + PROGRESS */
     if (gsapReady && scrollTriggerReady && !prefersReducedMotion) {
         gsap.utils.toArray("[data-reveal]").forEach((element) => {
             gsap.fromTo(element,
@@ -84,11 +76,7 @@ document.addEventListener("DOMContentLoaded", () => {
                     filter: "blur(0px)",
                     duration: 1,
                     ease: "power3.out",
-                    scrollTrigger: {
-                        trigger: element,
-                        start: "top 88%",
-                        once: true
-                    }
+                    scrollTrigger: { trigger: element, start: "top 88%", once: true }
                 }
             );
         });
@@ -96,57 +84,31 @@ document.addEventListener("DOMContentLoaded", () => {
         gsap.to(".scroll-progress span", {
             width: "100%",
             ease: "none",
-            scrollTrigger: {
-                trigger: document.documentElement,
-                start: "top top",
-                end: "bottom bottom",
-                scrub: 0.25
-            }
+            scrollTrigger: { trigger: document.documentElement, start: "top top", end: "bottom bottom", scrub: 0.25 }
         });
 
         gsap.to(".portrait-image-wrap img", {
             yPercent: 9,
             scale: 1.12,
             ease: "none",
-            scrollTrigger: {
-                trigger: ".hero",
-                start: "top top",
-                end: "bottom top",
-                scrub: 0.7
-            }
+            scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: 0.7 }
         });
 
         gsap.to(".hero-orbit-one", {
             rotate: 22,
             ease: "none",
-            scrollTrigger: {
-                trigger: ".hero",
-                start: "top top",
-                end: "bottom top",
-                scrub: 1
-            }
+            scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: 1 }
         });
 
         gsap.fromTo(".contact-heading em",
             { x: -22 },
-            {
-                x: 18,
-                ease: "none",
-                scrollTrigger: {
-                    trigger: ".contact",
-                    start: "top bottom",
-                    end: "bottom top",
-                    scrub: 1
-                }
-            }
+            { x: 18, ease: "none", scrollTrigger: { trigger: ".contact", start: "top bottom", end: "bottom top", scrub: 1 } }
         );
     } else if (gsapReady && scrollTriggerReady) {
         ScrollTrigger.refresh();
     }
 
-    /* =====================================
-       4. CUSTOM CURSOR + SPOTLIGHT
-    ===================================== */
+    /* 4. CUSTOM CURSOR + SPOTLIGHT */
     const cursorDot = document.querySelector(".cursor-dot");
     const cursorOutline = document.querySelector(".cursor-outline");
     const cursorGlow = document.querySelector(".cursor-glow");
@@ -161,25 +123,19 @@ document.addEventListener("DOMContentLoaded", () => {
         const updateCursor = () => {
             outlineX += (mouseX - outlineX) * 0.17;
             outlineY += (mouseY - outlineY) * 0.17;
-
             if (cursorOutline) {
                 cursorOutline.style.transform = `translate3d(${outlineX}px, ${outlineY}px, 0) translate(-50%, -50%)`;
             }
             cursorFrame = requestAnimationFrame(updateCursor);
         };
 
-        if (cursorDot) {
-            cursorDot.style.transform = `translate3d(${mouseX}px, ${mouseY}px, 0) translate(-50%, -50%)`;
-        }
+        if (cursorDot) cursorDot.style.transform = `translate3d(${mouseX}px, ${mouseY}px, 0) translate(-50%, -50%)`;
         updateCursor();
 
         window.addEventListener("mousemove", (event) => {
             mouseX = event.clientX;
             mouseY = event.clientY;
-
-            if (cursorDot) {
-                cursorDot.style.transform = `translate3d(${mouseX}px, ${mouseY}px, 0) translate(-50%, -50%)`;
-            }
+            if (cursorDot) cursorDot.style.transform = `translate3d(${mouseX}px, ${mouseY}px, 0) translate(-50%, -50%)`;
             if (cursorGlow) {
                 cursorGlow.style.setProperty("--mouse-x", `${mouseX}px`);
                 cursorGlow.style.setProperty("--mouse-y", `${mouseY}px`);
@@ -194,9 +150,7 @@ document.addEventListener("DOMContentLoaded", () => {
         window.addEventListener("pagehide", () => cancelAnimationFrame(cursorFrame), { once: true });
     }
 
-    /* =====================================
-       5. MAGNETIC INTERACTIONS
-    ===================================== */
+    /* 5. MAGNETIC INTERACTIONS */
     if (hasFinePointer && gsapReady && !prefersReducedMotion) {
         document.querySelectorAll(".magnetic").forEach((element) => {
             element.addEventListener("mousemove", (event) => {
@@ -205,19 +159,15 @@ document.addEventListener("DOMContentLoaded", () => {
                 const y = event.clientY - rect.top - rect.height / 2;
                 gsap.to(element, { x: x * 0.12, y: y * 0.16, duration: 0.45, ease: "power3.out" });
             });
-
             element.addEventListener("mouseleave", () => {
                 gsap.to(element, { x: 0, y: 0, duration: 0.8, ease: "elastic.out(1, 0.45)" });
             });
         });
     }
 
-    /* =====================================
-       6. HERO 3D PARALLAX + TYPE RESPONSE
-    ===================================== */
+    /* 6. HERO 3D PARALLAX + TYPE RESPONSE */
     const heroVisual = document.querySelector(".hero-visual");
     const heroTitle = document.querySelector(".hero-title");
-
     if (hasFinePointer && !prefersReducedMotion && hero) {
         hero.addEventListener("mousemove", (event) => {
             const rect = hero.getBoundingClientRect();
@@ -225,137 +175,68 @@ document.addEventListener("DOMContentLoaded", () => {
             const py = (event.clientY - rect.top) / rect.height;
             const rotateY = (px - 0.5) * 8;
             const rotateX = (0.5 - py) * 6;
-
-            if (heroVisual && gsapReady) {
-                gsap.to(heroVisual, {
-                    rotateX,
-                    rotateY,
-                    transformPerspective: 1100,
-                    duration: 0.8,
-                    ease: "power3.out",
-                    overwrite: "auto"
-                });
-            }
-            if (heroTitle && gsapReady) {
-                gsap.to(heroTitle, {
-                    x: (px - 0.5) * 10,
-                    y: (py - 0.5) * 7,
-                    duration: 0.8,
-                    ease: "power3.out",
-                    overwrite: "auto"
-                });
-            }
+            if (heroVisual && gsapReady) gsap.to(heroVisual, { rotateX, rotateY, transformPerspective: 1100, duration: 0.8, ease: "power3.out", overwrite: "auto" });
+            if (heroTitle && gsapReady) gsap.to(heroTitle, { x: (px - 0.5) * 10, y: (py - 0.5) * 7, duration: 0.8, ease: "power3.out", overwrite: "auto" });
         }, { passive: true });
 
         hero.addEventListener("mouseleave", () => {
-            if (gsapReady) {
-                gsap.to([heroVisual, heroTitle].filter(Boolean), {
-                    rotateX: 0,
-                    rotateY: 0,
-                    x: 0,
-                    y: 0,
-                    duration: 1,
-                    ease: "elastic.out(1, 0.55)"
-                });
-            }
+            if (gsapReady) gsap.to([heroVisual, heroTitle].filter(Boolean), { rotateX: 0, rotateY: 0, x: 0, y: 0, duration: 1, ease: "elastic.out(1, 0.55)" });
         });
     }
 
-    /* =====================================
-       7. PROJECT CARD 3D TILT
-    ===================================== */
+    /* 7. PROJECT CARD 3D TILT */
     if (hasFinePointer && gsapReady && !prefersReducedMotion) {
         document.querySelectorAll(".project-card").forEach((card) => {
             const visual = card.querySelector(".project-visual");
             if (!visual) return;
-
             card.addEventListener("mousemove", (event) => {
                 const rect = card.getBoundingClientRect();
                 const x = (event.clientX - rect.left) / rect.width - 0.5;
                 const y = (event.clientY - rect.top) / rect.height - 0.5;
-
-                gsap.to(visual, {
-                    rotateY: x * 7,
-                    rotateX: -y * 7,
-                    transformPerspective: 900,
-                    scale: 0.985,
-                    duration: 0.5,
-                    ease: "power2.out",
-                    overwrite: "auto"
-                });
+                gsap.to(visual, { rotateY: x * 7, rotateX: -y * 7, transformPerspective: 900, scale: 0.985, duration: 0.5, ease: "power2.out", overwrite: "auto" });
             });
-
             card.addEventListener("mouseleave", () => {
-                gsap.to(visual, {
-                    rotateX: 0,
-                    rotateY: 0,
-                    scale: 1,
-                    duration: 0.85,
-                    ease: "elastic.out(1, 0.5)"
-                });
+                gsap.to(visual, { rotateX: 0, rotateY: 0, scale: 1, duration: 0.85, ease: "elastic.out(1, 0.5)" });
             });
         });
     }
 
-    /* =====================================
-       8. INTEREST ROW MICRO-INTERACTION
-    ===================================== */
+    /* 8. INTEREST ROW MICRO-INTERACTION */
     document.querySelectorAll(".interest-item").forEach((item) => {
         const heading = item.querySelector("h3");
         if (!heading || !gsapReady || prefersReducedMotion) return;
-
-        item.addEventListener("mouseenter", () => {
-            gsap.to(heading, { x: 12, duration: 0.45, ease: "power3.out" });
-        });
-        item.addEventListener("mouseleave", () => {
-            gsap.to(heading, { x: 0, duration: 0.45, ease: "power3.out" });
-        });
+        item.addEventListener("mouseenter", () => gsap.to(heading, { x: 12, duration: 0.45, ease: "power3.out" }));
+        item.addEventListener("mouseleave", () => gsap.to(heading, { x: 0, duration: 0.45, ease: "power3.out" }));
     });
 
-    /* =====================================
-       9. MOBILE NAVIGATION
-    ===================================== */
+    /* 9. MOBILE NAVIGATION */
     const menuButton = document.querySelector(".menu-toggle");
     const navLinks = document.querySelector(".nav-links");
-
     if (menuButton && navLinks) {
         const closeMenu = () => {
             navLinks.classList.remove("mobile-open");
             menuButton.setAttribute("aria-expanded", "false");
         };
-
         menuButton.addEventListener("click", () => {
             const isOpen = navLinks.classList.toggle("mobile-open");
             menuButton.setAttribute("aria-expanded", String(isOpen));
         });
-
         navLinks.querySelectorAll("a").forEach((link) => link.addEventListener("click", closeMenu));
-        document.addEventListener("keydown", (event) => {
-            if (event.key === "Escape") closeMenu();
-        });
-        window.addEventListener("resize", () => {
-            if (window.innerWidth > 760) closeMenu();
-        });
+        window.addEventListener("resize", () => { if (window.innerWidth > 760) closeMenu(); });
     }
 
-    /* =====================================
-       10. MARQUEE + CURRENT YEAR
-    ===================================== */
+    /* 10. MARQUEE + CURRENT YEAR */
     const marquee = document.querySelector(".marquee-track");
     if (marquee && !prefersReducedMotion) {
         marquee.addEventListener("mouseenter", () => { marquee.style.animationPlayState = "paused"; });
         marquee.addEventListener("mouseleave", () => { marquee.style.animationPlayState = "running"; });
     }
-
     const year = document.getElementById("current-year");
     if (year) year.textContent = String(new Date().getFullYear());
 
-    /* =====================================
-       11. INTERACTIVE PARTICLE UNIVERSE
-    ===================================== */
+    /* 11. INTERACTIVE PARTICLE UNIVERSE */
     const canvas = document.getElementById("particle-canvas");
     const ctx = canvas ? canvas.getContext("2d", { alpha: true }) : null;
-
     if (canvas && ctx && !prefersReducedMotion) {
         const pointer = { x: -1000, y: -1000, active: false };
         let particles = [];
@@ -378,11 +259,9 @@ document.addEventListener("DOMContentLoaded", () => {
                 this.radius = Math.random() * 1.25 + 0.45;
                 this.alpha = Math.random() * 0.38 + 0.16;
             }
-
             update() {
                 this.x += this.vx;
                 this.y += this.vy;
-
                 if (pointer.active && mouseRadius > 0) {
                     const dx = this.x - pointer.x;
                     const dy = this.y - pointer.y;
@@ -393,13 +272,11 @@ document.addEventListener("DOMContentLoaded", () => {
                         this.y += (dy / distance) * force * 1.45;
                     }
                 }
-
                 if (this.x < -8) this.x = width + 8;
                 if (this.x > width + 8) this.x = -8;
                 if (this.y < -8) this.y = height + 8;
                 if (this.y > height + 8) this.y = -8;
             }
-
             draw() {
                 ctx.beginPath();
                 ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
@@ -443,12 +320,8 @@ document.addEventListener("DOMContentLoaded", () => {
             animationId = requestAnimationFrame(animateParticles);
             if (timestamp - lastFrame < frameInterval) return;
             lastFrame = timestamp;
-
             ctx.clearRect(0, 0, width, height);
-            particles.forEach((particle) => {
-                particle.update();
-                particle.draw();
-            });
+            particles.forEach((particle) => { particle.update(); particle.draw(); });
             drawConnections();
         }
 
@@ -457,37 +330,24 @@ document.addEventListener("DOMContentLoaded", () => {
             pointer.y = event.clientY;
             pointer.active = true;
         }, { passive: true });
-
-        window.addEventListener("mouseout", (event) => {
-            if (!event.relatedTarget) pointer.active = false;
-        });
-
+        window.addEventListener("mouseout", (event) => { if (!event.relatedTarget) pointer.active = false; });
         window.addEventListener("resize", resizeCanvas, { passive: true });
         document.addEventListener("visibilitychange", () => {
-            if (document.hidden) {
-                cancelAnimationFrame(animationId);
-            } else if (!animationId || document.visibilityState === "visible") {
-                lastFrame = 0;
-                cancelAnimationFrame(animationId);
-                animationId = requestAnimationFrame(animateParticles);
-            }
+            if (document.hidden) cancelAnimationFrame(animationId);
+            else { lastFrame = 0; cancelAnimationFrame(animationId); animationId = requestAnimationFrame(animateParticles); }
         });
 
         resizeCanvas();
         animateParticles();
     }
 
-    /* =====================================
-       12. REFRESH SCROLL TRIGGERS
-    ===================================== */
+    /* 12. REFRESH SCROLL TRIGGERS */
     if (scrollTriggerReady) {
         window.addEventListener("load", () => ScrollTrigger.refresh(), { once: true });
         window.setTimeout(() => ScrollTrigger.refresh(), 500);
     }
 
-    /* =====================================
-       13. BIRATNAGAR LIVE CLOCK
-    ===================================== */
+    /* 13. BIRATNAGAR LIVE CLOCK */
     const brtClock = document.getElementById("brt-clock");
     if (brtClock) {
         const updateClock = () => {
@@ -504,55 +364,60 @@ document.addEventListener("DOMContentLoaded", () => {
         window.setInterval(updateClock, 1000);
     }
 
-    /* =====================================
-       14. BIRATNAGAR MODE SWITCHER & 3D TILT
-    ===================================== */
+    /* 14. BIRATNAGAR MODE SWITCHER, LANDMARK NOTES & LIGHTBOX */
     const brtGrid = document.getElementById("brt-grid");
+    const setFilterMode = (mode) => {
+        document.querySelectorAll(".brt-mode-btn").forEach((b) => b.classList.toggle("active", b.dataset.mode === mode));
+        if (brtGrid) brtGrid.setAttribute("data-mode", mode);
+    };
     document.querySelectorAll(".brt-mode-btn").forEach((btn) => {
-        btn.addEventListener("click", () => {
-            document.querySelectorAll(".brt-mode-btn").forEach((b) => b.classList.remove("active"));
-            btn.classList.add("active");
-            if (brtGrid) brtGrid.setAttribute("data-mode", btn.dataset.mode);
+        btn.addEventListener("click", () => setFilterMode(btn.dataset.mode));
+    });
+
+    const brtNote = document.getElementById("brt-note");
+    document.querySelectorAll(".brt-pin").forEach((pin) => {
+        pin.addEventListener("click", () => {
+            document.querySelectorAll(".brt-pin").forEach((p) => p.classList.remove("active"));
+            pin.classList.add("active");
+            if (brtNote) brtNote.textContent = pin.dataset.note || "";
         });
     });
 
+    const cards = Array.from(document.querySelectorAll(".brt-card"));
     const lightbox = document.getElementById("brt-lightbox");
     const lightboxImg = document.getElementById("brt-lightbox-img");
     const lightboxTitle = document.getElementById("brt-lightbox-title");
     const lightboxCoord = document.getElementById("brt-lightbox-coord");
     const lightboxClose = document.getElementById("brt-lightbox-close");
+    let activeCardIndex = 0;
 
-    document.querySelectorAll(".brt-card").forEach((card) => {
-        const media = card.querySelector(".brt-media");
+    const showCard = (index) => {
+        activeCardIndex = (index + cards.length) % cards.length;
+        const card = cards[activeCardIndex];
         const img = card.querySelector("img");
+        if (!lightbox || !img) return;
+        lightboxImg.src = img.src;
+        lightboxTitle.textContent = card.dataset.title || "";
+        lightboxCoord.textContent = card.dataset.coord || "";
+        lightbox.classList.add("open");
+        lightbox.setAttribute("aria-hidden", "false");
+        lightboxClose?.focus();
+    };
 
+    cards.forEach((card, i) => {
+        const media = card.querySelector(".brt-media");
         if (hasFinePointer && gsapReady && !prefersReducedMotion && media) {
             card.addEventListener("mousemove", (event) => {
                 const rect = card.getBoundingClientRect();
                 const x = (event.clientX - rect.left) / rect.width - 0.5;
                 const y = (event.clientY - rect.top) / rect.height - 0.5;
-                gsap.to(media, {
-                    rotateY: x * 8,
-                    rotateX: -y * 8,
-                    transformPerspective: 900,
-                    duration: 0.45,
-                    ease: "power2.out",
-                    overwrite: "auto"
-                });
+                gsap.to(media, { rotateY: x * 8, rotateX: -y * 8, transformPerspective: 900, duration: 0.45, ease: "power2.out", overwrite: "auto" });
             });
             card.addEventListener("mouseleave", () => {
                 gsap.to(media, { rotateX: 0, rotateY: 0, duration: 0.85, ease: "elastic.out(1, 0.5)" });
             });
         }
-
-        card.addEventListener("click", () => {
-            if (!lightbox || !img) return;
-            lightboxImg.src = img.src;
-            lightboxTitle.textContent = card.dataset.title || "";
-            lightboxCoord.textContent = card.dataset.coord || "";
-            lightbox.classList.add("open");
-            lightbox.setAttribute("aria-hidden", "false");
-        });
+        card.addEventListener("click", () => showCard(i));
     });
 
     const closeLightbox = () => {
@@ -561,44 +426,40 @@ document.addEventListener("DOMContentLoaded", () => {
         lightbox.setAttribute("aria-hidden", "true");
     };
     lightboxClose?.addEventListener("click", closeLightbox);
+    document.getElementById("brt-prev")?.addEventListener("click", () => showCard(activeCardIndex - 1));
+    document.getElementById("brt-next")?.addEventListener("click", () => showCard(activeCardIndex + 1));
     lightbox?.addEventListener("click", (e) => { if (e.target === lightbox) closeLightbox(); });
-    document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeLightbox(); });
 
-    /* =====================================
-       15. INTEREST FLOATING CURSOR BADGE
-    ===================================== */
+    /* 15. INTEREST FLOATING CURSOR BADGE */
     const interestFloat = document.getElementById("interest-float");
     const interestFloatLabel = document.getElementById("interest-float-label");
-
     if (hasFinePointer && interestFloat) {
         window.addEventListener("mousemove", (e) => {
             interestFloat.style.left = `${e.clientX}px`;
             interestFloat.style.top = `${e.clientY}px`;
         }, { passive: true });
-
         document.querySelectorAll(".interest-item").forEach((item) => {
             const num = item.querySelector(".interest-number")?.textContent || "↗";
             item.addEventListener("mouseenter", () => {
                 if (interestFloatLabel) interestFloatLabel.textContent = num;
                 interestFloat.classList.add("show");
             });
-            item.addEventListener("mouseleave", () => {
-                interestFloat.classList.remove("show");
-            });
+            item.addEventListener("mouseleave", () => interestFloat.classList.remove("show"));
         });
     }
 
-    /* =====================================
-       16. DARK / LIGHT THEME TOGGLE
-    ===================================== */
+    /* 16. DARK / LIGHT THEME TOGGLE */
     const themeToggle = document.getElementById("theme-toggle");
-    const savedTheme = localStorage.getItem("sg-theme");
-
-    if (savedTheme === "dark") {
+    const syncThemeButton = () => {
+        const isDark = document.documentElement.getAttribute("data-theme") === "dark";
+        themeToggle?.setAttribute("aria-pressed", String(isDark));
+    };
+    if (localStorage.getItem("sg-theme") === "dark") {
         document.documentElement.setAttribute("data-theme", "dark");
     }
+    syncThemeButton();
 
-    themeToggle?.addEventListener("click", () => {
+    const toggleTheme = () => {
         const isDark = document.documentElement.getAttribute("data-theme") === "dark";
         if (isDark) {
             document.documentElement.removeAttribute("data-theme");
@@ -607,39 +468,166 @@ document.addEventListener("DOMContentLoaded", () => {
             document.documentElement.setAttribute("data-theme", "dark");
             localStorage.setItem("sg-theme", "dark");
         }
-    });
+        syncThemeButton();
+    };
+    themeToggle?.addEventListener("click", toggleTheme);
 
-    /* =====================================
-       17. SECTION WIPE TRANSITION
-    ===================================== */
+    /* 17. SECTION WIPE TRANSITION */
     const pageWipe = document.getElementById("page-wipe");
+    const jumpToSection = (selector) => {
+        const target = document.querySelector(selector);
+        if (!target) return;
+        if (!pageWipe || prefersReducedMotion) {
+            target.scrollIntoView({ behavior: "auto" });
+            return;
+        }
+        pageWipe.classList.remove("exit");
+        pageWipe.classList.add("active");
+        window.setTimeout(() => {
+            if (lenis) lenis.scrollTo(target, { immediate: true });
+            else target.scrollIntoView({ behavior: "auto" });
+            pageWipe.classList.remove("active");
+            pageWipe.classList.add("exit");
+        }, 420);
+        window.setTimeout(() => pageWipe.classList.remove("exit"), 950);
+    };
+
     document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
         anchor.addEventListener("click", (e) => {
             const targetId = anchor.getAttribute("href");
             if (!targetId || targetId === "#") return;
-            const target = document.querySelector(targetId);
-            if (!target || !pageWipe || prefersReducedMotion) return;
-
+            if (!document.querySelector(targetId) || !pageWipe || prefersReducedMotion) return;
             e.preventDefault();
-            pageWipe.classList.remove("exit");
-            pageWipe.classList.add("active");
-
-            window.setTimeout(() => {
-                if (lenis) {
-                    lenis.scrollTo(target, { immediate: true });
-                } else {
-                    target.scrollIntoView({ behavior: "auto" });
-                }
-                pageWipe.classList.remove("active");
-                pageWipe.classList.add("exit");
-            }, 420);
-
-            window.setTimeout(() => {
-                pageWipe.classList.remove("exit");
-            }, 950);
+            jumpToSection(targetId);
         });
     });
 
-    /* Keep Lenis available for browser debugging if needed. */
+    /* 18. COPY EMAIL */
+    const copyBtn = document.getElementById("copy-email-btn");
+    copyBtn?.addEventListener("click", async () => {
+        try {
+            await navigator.clipboard.writeText("gsoham164@gmail.com");
+            copyBtn.textContent = "COPIED ✓";
+            copyBtn.classList.add("copied");
+            window.setTimeout(() => {
+                copyBtn.textContent = "COPY ADDRESS";
+                copyBtn.classList.remove("copied");
+            }, 1800);
+        } catch {
+            copyBtn.textContent = "gsoham164@gmail.com";
+        }
+    });
+
+    /* 19. PROJECT CASE-STUDY DRAWER */
+    const caseData = {
+        portfolio: {
+            tag: "01 / PERSONAL UNIVERSE",
+            title: "Personal Portfolio",
+            summary: "Editorial layout combining GSAP scroll choreography, Lenis smooth scrolling, a Biratnagar street showcase, and persistent dark mode.",
+            meta: ["Stack: HTML, CSS, Vanilla JS, GSAP, Lenis", "Location: Biratnagar, Nepal", "Hosting: GitHub Pages + .np domain"],
+            url: "https://sohamgoyal.com.np"
+        },
+        predictor: {
+            tag: "02 / MACHINE LEARNING",
+            title: "Student Score Predictor",
+            summary: "Exploratory data and modeling project predicting student academic performance from study features.",
+            meta: ["Stack: Python, Notebook, Data Analysis", "Repository: soham697/Student_Score_Predictor", "Status: Active Archive"],
+            url: "https://github.com/soham697/Student_Score_Predictor"
+        }
+    };
+
+    const drawer = document.getElementById("case-drawer");
+    const openDrawer = (key) => {
+        const item = caseData[key];
+        if (!item || !drawer) return;
+        document.getElementById("case-tag").textContent = item.tag;
+        document.getElementById("case-title").textContent = item.title;
+        document.getElementById("case-summary").textContent = item.summary;
+        document.getElementById("case-meta").innerHTML = item.meta.map((m) => `<li>${m}</li>`).join("");
+        document.getElementById("case-cta").href = item.url;
+        drawer.classList.add("open");
+        drawer.setAttribute("aria-hidden", "false");
+    };
+    const closeDrawer = () => {
+        drawer?.classList.remove("open");
+        drawer?.setAttribute("aria-hidden", "true");
+    };
+
+    document.querySelectorAll(".project-card[data-case]").forEach((card) => {
+        card.addEventListener("click", () => openDrawer(card.dataset.case));
+    });
+    document.getElementById("case-drawer-close")?.addEventListener("click", closeDrawer);
+    document.getElementById("case-drawer-backdrop")?.addEventListener("click", closeDrawer);
+
+    /* 20. COMMAND PALETTE (CTRL+K / CMD+K) */
+    const cmdModal = document.getElementById("cmd-modal");
+    const cmdInput = document.getElementById("cmd-input");
+    const cmdList = document.getElementById("cmd-list");
+
+    const commands = [
+        { label: "Jump to About", hint: "#about", run: () => jumpToSection("#about") },
+        { label: "Jump to Biratnagar Showcase", hint: "#location", run: () => jumpToSection("#location") },
+        { label: "Jump to Selected Work", hint: "#work", run: () => jumpToSection("#work") },
+        { label: "Jump to Contact", hint: "#contact", run: () => jumpToSection("#contact") },
+        { label: "Toggle Dark / Light Mode", hint: "Theme", run: toggleTheme },
+        { label: "Photo Mode: Golden Hour", hint: "Biratnagar", run: () => setFilterMode("golden") },
+        { label: "Photo Mode: 90s Flash", hint: "Biratnagar", run: () => setFilterMode("flash") },
+        { label: "Photo Mode: Monsoon Noir", hint: "Biratnagar", run: () => setFilterMode("noir") },
+        { label: "Open GitHub Profile", hint: "External", run: () => window.open("https://github.com/soham697", "_blank", "noopener,noreferrer") }
+    ];
+
+    const renderCommands = (filter = "") => {
+        if (!cmdList) return;
+        const q = filter.trim().toLowerCase();
+        const matches = commands.filter((c) => c.label.toLowerCase().includes(q) || c.hint.toLowerCase().includes(q));
+        cmdList.innerHTML = "";
+        matches.forEach((cmd) => {
+            const btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "cmd-item";
+            btn.innerHTML = `<span>${cmd.label}</span><span>${cmd.hint}</span>`;
+            btn.addEventListener("click", () => {
+                closeCmd();
+                cmd.run();
+            });
+            cmdList.appendChild(btn);
+        });
+    };
+
+    const openCmd = () => {
+        if (!cmdModal) return;
+        cmdModal.classList.add("open");
+        cmdModal.setAttribute("aria-hidden", "false");
+        renderCommands("");
+        if (cmdInput) { cmdInput.value = ""; cmdInput.focus(); }
+    };
+    const closeCmd = () => {
+        cmdModal?.classList.remove("open");
+        cmdModal?.setAttribute("aria-hidden", "true");
+    };
+
+    document.getElementById("cmd-trigger")?.addEventListener("click", openCmd);
+    cmdInput?.addEventListener("input", () => renderCommands(cmdInput.value));
+    cmdModal?.addEventListener("click", (e) => { if (e.target === cmdModal) closeCmd(); });
+
+    document.addEventListener("keydown", (e) => {
+        if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
+            e.preventDefault();
+            cmdModal?.classList.contains("open") ? closeCmd() : openCmd();
+            return;
+        }
+        if (e.key === "Escape") {
+            closeLightbox();
+            closeDrawer();
+            closeCmd();
+            navLinks?.classList.remove("mobile-open");
+            menuButton?.setAttribute("aria-expanded", "false");
+        }
+        if (lightbox?.classList.contains("open")) {
+            if (e.key === "ArrowLeft") showCard(activeCardIndex - 1);
+            if (e.key === "ArrowRight") showCard(activeCardIndex + 1);
+        }
+    });
+
     window.sgLenis = lenis;
 });
